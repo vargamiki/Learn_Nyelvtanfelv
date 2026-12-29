@@ -132,11 +132,11 @@ export const RULES = {
   mono: { text: "Az egyszótagú szót nem lehet elválasztani.", ex: ["kéz", "ház"] },
   egy: { text: "Ha két magánhangzó között egy mássalhangzó van, az a következő szótagba kerül.", ex: ["ha-ló", "ka-pu"] },
   dig: { text: "A kettős betűk (cs, dz, dzs, gy, ly, ny, sz, ty, zs) egy mássalhangzónak számítanak, és nem szakítjuk szét őket.", ex: ["ko-csi", "ba-nya"] },
-  ket: { text: "Ha két különböző mássalhangzó van két magánhangzó között, a szótaghatár közéjük esik.", ex: ["kar-ma", "tor-na"] },
-  harom: { text: "Ha három mássalhangzó van két magánhangzó között, az első kettő a szótagban marad, az utolsó átkerül a következő szótagba.", ex: ["pász-tor", "kárp-it"] },
-  dup: { text: "A kettőzött mássalhangzót szétválasztjuk: az egyik fele az első, a másik a második szótagba kerül.", ex: ["kan-na", "pok-rók"] },
-  dupdig: { text: "A kettőzött kettős betűt (ssz, ccs, tty, lly, nny, ggy, zzs) elválasztáskor kiírjuk mindkét részében: az „ssz” így lesz „sz-sz”.", ex: ["kosz-szal", "csöp-pen"] },
-  hiat: { text: "Ha két magánhangzó követi egymást, közéjük is szótaghatár kerül.", ex: ["ba-rá-ti", "ú-ri"] },
+  ket: { text: "Ha két különböző mássalhangzó van két magánhangzó között, a szótaghatár közéjük esik.", ex: ["kar-ma", "tor-na", "pok-róc"] },
+  harom: { text: "Ha három mássalhangzó van két magánhangzó között, az első kettő a szótagban marad, az utolsó átkerül a következő szótagba.", ex: ["kert-ben", "hold-ban"] },
+  dup: { text: "A kettőzött mássalhangzót szétválasztjuk: az egyik fele az első, a másik a második szótagba kerül.", ex: ["kan-na", "mel-lett"] },
+  dupdig: { text: "A kettőzött kettős betűt (ssz, ccs, tty, lly, nny, ggy, zzs) elválasztáskor kiírjuk mindkét részében: az „ssz” így lesz „sz-sz”.", ex: ["kosz-szal", "hosz-szú"] },
+  hiat: { text: "Ha két magánhangzó követi egymást, közéjük is szótaghatár kerül.", ex: ["le-ány", "di-ó"] },
   comp: { text: "Összetett szónál a szóhatáron választunk el, akkor is, ha a szabály máshova tenné a határt.", ex: ["kéz-fej", "hét-fő"] },
 };
 export const RULE_NAME = {

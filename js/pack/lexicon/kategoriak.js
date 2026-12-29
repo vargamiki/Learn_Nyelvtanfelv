@@ -1,7 +1,7 @@
 // ===== Kakukktojás-feladatok szavai (F13) =====
 // A szavak a hivatalos lapokról valók (SZOLISTA.md 4., 7., 8. szakasz, szokeszlet_2005-2010.md); a lapok szövegét nem
 // másoljuk, csak a szavakat. A kakukktojást a hivatalos kulcs adja. A „+” után álló kevés szó új kiegészítés (a karbantartó
-// hagyja jóvá). Minden szó pontosan egy kategóriában szerepel (a teszt ellenőrzi), és nincs benne két kategóriába is illő szó
+// jóváhagyta 2026-12-29-én). Minden szó pontosan egy kategóriában szerepel (a teszt ellenőrzi), és nincs benne két kategóriába is illő szó
 // (paradicsom, dinnye, tök, pók …), különben a kakukktojás nem lenne egyértelmű.
 
 // 1) Rokon értelmű sorok a lapokról: 4 rokon értelmű szó + a kulcs szerinti kakukktojás

@@ -5,7 +5,7 @@
 //  KULCS  – a lapok javítókulcsa adja az elválasztást (2023–2025, SZOLISTA.md 5. szakasz), vagy a karbantartó mondta meg (csengettyű); ezek biztosak.
 //  LAPSZO – a szó a lapokról való (2026/1–2), az elválasztását a szabály adja, a kulcs nem sorolja fel; a tesztek ellenőrzik a szabállyal.
 //  SAJAT  – a szó saját választás a gyakorláshoz; az elválasztása a szabályból jön, ÖSSZETETT szónál kézzel jelölt.
-//           Ezek karbantartói jóváhagyásra várnak (lásd a handoffot).
+//           A karbantartó jóváhagyta (2026-12-29).
 
 export const KULCS = [
   "vas=ú-ton", "meny=asz-szo-nyok", "szem=ü-ve-ges", "galy-lya-zás", "ker-tig", "ost-rom-ban", "egy-má-sért", "temp-lom",

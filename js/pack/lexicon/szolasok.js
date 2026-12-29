@@ -5,7 +5,7 @@
 //   x  három HIBÁS szó a hiányzó helyére: nyelvtanilag illeszkedik, de nem létező (vagy értelmetlen) változatot ad;
 //      szándékosan nincs köztük olyan, ami másik valódi szólás (pl. „fél szemmel”, „fekete, mint a szén”)
 //   g  jelentés-csoport: az azonos csoportú jelentések nem kerülnek egymás mellé válaszlehetőségnek
-// A tételek eredete a 0. fázis szólistája (SZOLISTA.md, szokeszlet_2005-2010.md). A jelentéseket a karbantartó hagyja jóvá.
+// A tételek eredete a 0. fázis szólistája (SZOLISTA.md, szokeszlet_2005-2010.md). A 47 tételt és jelentést a karbantartó jóváhagyta (2026-12-29).
 export const SZOLASOK = [
   { t: "Nem esik messze az {alma} a fájától", x: ["körte", "dió", "szilva"], m: "a gyerekek hasonlítanak a szüleikre" },
   { t: "Kicsi a {bors}, de erős", x: ["só", "méz", "cukor"], m: "a kicsi is lehet váratlanul erős vagy ügyes" },

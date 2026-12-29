@@ -1,9 +1,10 @@
 // ===== Feladattípusok nyilvántartása =====
 // Új típus felvétele: új fájl a types mappában + egy sor ide. A sorrend = a szigetek sorrendje a térképen.
 import F3 from "./f3_szolas.js";
+import F4 from "./f4_rokon.js";
 import F8 from "./f8_beturend.js";
 
-export const TYPES = [F3, F8];
+export const TYPES = [F3, F4, F8];
 
 // Még nem elkészült típusok – a térképen „hamarosan” szigetként jelennek meg
 export const COMING = [];

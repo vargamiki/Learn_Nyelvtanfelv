@@ -6,6 +6,11 @@ export const ISLAND_INFO = {
     example: "Nem esik messze az ___ a fájától. Melyik szó hiányzik?",
     tip: "Mondd ki hangosan az egész szólást! A szólás képes értelmű: nem azt jelenti, amit a szavak külön-külön.",
   },
+  F4: {
+    about: "A Szópár-szigeten szavak párjait keresed: megtalálod a rokon értelmű és az ellentétes szót, és folytatod a szópárok sorát.",
+    example: "Melyik szó ellentétes jelentésű ezzel: mély?",
+    tip: "Gondolj egy mondatra a szóval! A rokon értelmű szó kicserélhető benne, az ellentét pontosan az ellenkezőjét mondja.",
+  },
   F8: {
     about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: megkeresed az elsőt, az utolsót, a következőt, vagy megszámozod az egész sort.",
     example: "Sára, Tamás, Zita, Ábel, Szabolcs, András – melyik a betűrend szerinti 4. név?",

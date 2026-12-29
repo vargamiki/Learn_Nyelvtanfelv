@@ -16,6 +16,11 @@ export const ISLAND_INFO = {
     example: "asztal, szék, szekrény, sas – melyik nem bútor?",
     tip: "Keresd meg, mi a közös a legtöbb szóban, és adj nevet a csoportnak! Aztán nézd meg, melyik szó marad ki belőle.",
   },
+  F9: {
+    about: "A Javító-szigeten helyesírási hibákat vadászol: megkeresed a hibásan leírt szót, és helyesen leírod, vagy kiválasztod a helyes írásmódot.",
+    example: "fogyasztjuk, hullajtyuk, fagyasztjuk – melyik szó hibás?",
+    tip: "Mondd ki a szót szótagolva! Gondold végig a szó szerkezetét: melyik az ige töve, melyik a rag, hol van j vagy ly, hosszú vagy rövid betű.",
+  },
   F8: {
     about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: megkeresed az elsőt, az utolsót, a következőt, vagy megszámozod az egész sort.",
     example: "Sára, Tamás, Zita, Ábel, Szabolcs, András – melyik a betűrend szerinti 4. név?",

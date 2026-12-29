@@ -3,9 +3,10 @@
 import F3 from "./f3_szolas.js";
 import F4 from "./f4_rokon.js";
 import F8 from "./f8_beturend.js";
+import F9 from "./f9_hibas.js";
 import F13 from "./f13_kakukktojas.js";
 
-export const TYPES = [F3, F4, F8, F13];
+export const TYPES = [F3, F4, F8, F9, F13];
 
 // Még nem elkészült típusok – a térképen „hamarosan” szigetként jelennek meg
 export const COMING = [];

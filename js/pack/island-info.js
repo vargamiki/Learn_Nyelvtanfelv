@@ -21,6 +21,11 @@ export const ISLAND_INFO = {
     example: "pók ___ szoba – melyik szó illik a két szó közé?",
     tip: "Próbáld ki a szót mindkét oldalon: az elsővel együtt is, a másodikkal együtt is értelmes összetett szót kell kapnod.",
   },
+  F5: {
+    about: "Az Elválasztó-szigeten szavakat választasz el szótagokra: megkeresed a helyes elválasztást, kiszűröd a szót, amelyik más szabály szerint választandó el, és párba állítod az azonos szabályú szavakat.",
+    example: "vasúton – melyik az elválasztás az összes lehetséges helyen?",
+    tip: "Tapsold végig a szót: minden magánhangzónál új szótag kezdődik. Nézd meg, mi van a magánhangzók között, és az összetett szónál keresd meg a szóhatárt!",
+  },
   F9: {
     about: "A Javító-szigeten helyesírási hibákat vadászol: megkeresed a hibásan leírt szót, és helyesen leírod, vagy kiválasztod a helyes írásmódot.",
     example: "fogyasztjuk, hullajtyuk, fagyasztjuk – melyik szó hibás?",

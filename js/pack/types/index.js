@@ -2,13 +2,14 @@
 // Új típus felvétele: új fájl a types mappában + egy sor ide. A sorrend = a szigetek sorrendje a térképen.
 import F3 from "./f3_szolas.js";
 import F4 from "./f4_rokon.js";
+import F5 from "./f5_elvalasztas.js";
 import F7 from "./f7_osszetett.js";
 import F8 from "./f8_beturend.js";
 import F9 from "./f9_hibas.js";
 import F10 from "./f10_alak.js";
 import F13 from "./f13_kakukktojas.js";
 
-export const TYPES = [F3, F4, F7, F8, F9, F10, F13];
+export const TYPES = [F3, F4, F5, F7, F8, F9, F10, F13];
 
 // Még nem elkészült típusok – a térképen „hamarosan” szigetként jelennek meg
 export const COMING = [];

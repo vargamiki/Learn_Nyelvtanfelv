@@ -1,9 +1,9 @@
 {
   "keret": "keretrendszer",
-  "verzio": "1.23.1",
-  "commit": "17ae64d",
+  "verzio": "1.23.2",
+  "commit": "92a6903",
   "datum": "2026-12-29",
-  "ujjlenyomat": "78ce0ba92044fbcc6be610dbdfa0559843aa2c0ee1e1f95aa237fb3d2418daf1",
+  "ujjlenyomat": "2ffe0879d859d0abc2262041349c4a6db1c34b66a8b9a8cb1a6c717ce19fb959",
   "fajlok": [
     "js/core/answer-spec.js",
     "js/core/answer-ui.js",

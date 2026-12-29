@@ -37,7 +37,7 @@ export const ANIMAL_ROWS = [
 
 // Hibás állatnevek: a definícióval megadott szavaknál a meghatározás dönt, a két szóhoz kereset soroknál pedig
 // legalább az egyik szóval nem lesz belőlük összetett szó
-export const ANIMALS = ["béka", "sün", "teve", "pingvin", "zebra"];
+export const ANIMALS = ["medve", "sün", "teve", "pingvin", "zebra"];
 
 // Négytagú szavak szótagokra bontva (a 2. és 3. szótagot kell pótolni)
 const S = (src, ...parts) => ({ src, parts, word: parts.join("") });

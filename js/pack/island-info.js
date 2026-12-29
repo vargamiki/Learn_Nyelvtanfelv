@@ -16,6 +16,11 @@ export const ISLAND_INFO = {
     example: "asztal, szék, szekrény, sas – melyik nem bútor?",
     tip: "Keresd meg, mi a közös a legtöbb szóban, és adj nevet a csoportnak! Aztán nézd meg, melyik szó marad ki belőle.",
   },
+  F7: {
+    about: "Az Összetét-szigeten összetett szavakat rakosgatsz össze: megkeresed a két szó közös tagját, kitalálod a hiányzó állatnevet, és kiegészíted a négytagú szavakat.",
+    example: "pók ___ szoba – melyik szó illik a két szó közé?",
+    tip: "Próbáld ki a szót mindkét oldalon: az elsővel együtt is, a másodikkal együtt is értelmes összetett szót kell kapnod.",
+  },
   F9: {
     about: "A Javító-szigeten helyesírási hibákat vadászol: megkeresed a hibásan leírt szót, és helyesen leírod, vagy kiválasztod a helyes írásmódot.",
     example: "fogyasztjuk, hullajtyuk, fagyasztjuk – melyik szó hibás?",

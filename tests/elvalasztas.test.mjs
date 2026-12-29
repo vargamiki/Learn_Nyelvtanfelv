@@ -31,7 +31,7 @@ t("a lapok kulcsa: a szabályalapú elválasztó minden nem összetett szónál 
     vasúton: "vas-ú-ton", menyasszonyok: "meny-asz-szo-nyok", szemüveges: "szem-ü-ve-ges", gallyazás: "galy-lya-zás", kertig: "ker-tig",
     ostromban: "ost-rom-ban", egymásért: "egy-má-sért", templom: "temp-lom", süllyedő: "süly-lye-dő", korosztály: "kor-osz-tály",
     elemózsia: "e-le-mó-zsi-a", hattyú: "haty-tyú", maharadzsa: "ma-ha-ra-dzsa", diadal: "di-a-dal", reccsen: "recs-csen",
-    bükkerdő: "bükk-er-dő", madzagos: "ma-dza-gos",
+    bükkerdő: "bükk-er-dő", madzagos: "ma-dza-gos", csengettyű: "csen-gety-tyű",
   });
 });
 

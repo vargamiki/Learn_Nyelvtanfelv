@@ -2,7 +2,7 @@
 // A kulcs jelölése: „-” szótaghatár, „=” összetett szó szóhatára (ott a szabály nem tenné oda a határt, vagy a kulcs külön kéri).
 // A kettőzött kettős betű kiírva szerepel („hosz-szú”), a leírt alakot a js/pack/hyphen.js állítja elő.
 // Három forrás, külön tömbben, mert más a bizonyosságuk:
-//  KULCS  – a lapok javítókulcsa adja az elválasztást (2023–2025, SZOLISTA.md 5. szakasz); ezek biztosak.
+//  KULCS  – a lapok javítókulcsa adja az elválasztást (2023–2025, SZOLISTA.md 5. szakasz), vagy a karbantartó mondta meg (csengettyű); ezek biztosak.
 //  LAPSZO – a szó a lapokról való (2026/1–2), az elválasztását a szabály adja, a kulcs nem sorolja fel; a tesztek ellenőrzik a szabállyal.
 //  SAJAT  – a szó saját választás a gyakorláshoz; az elválasztása a szabályból jön, ÖSSZETETT szónál kézzel jelölt.
 //           Ezek karbantartói jóváhagyásra várnak (lásd a handoffot).
@@ -10,6 +10,7 @@
 export const KULCS = [
   "vas=ú-ton", "meny=asz-szo-nyok", "szem=ü-ve-ges", "galy-lya-zás", "ker-tig", "ost-rom-ban", "egy-má-sért", "temp-lom",
   "süly-lye-dő", "kor=osz-tály", "e-le-mó-zsi-a", "haty-tyú", "ma-ha-ra-dzsa", "di-a-dal", "recs-csen", "bükk=er-dő", "ma-dza-gos",
+  "csen-gety-tyű", // a karbantartó megadta (2026-12-29): csen-gety-tyű
 ];
 
 export const LAPSZO = [

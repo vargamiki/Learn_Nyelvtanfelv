@@ -1,1 +1,24 @@
-# Learn_Nyelvtanfelv
+# Learn_Nyelvtanfelv – Betűsziget
+
+4. osztályos felvételi-felkészítő a központi **magyar nyelvi** (MNy1) feladatlaphoz. A Matek Űrkaland testvére:
+ugyanaz a közös keret (`js/core`, `js/shell`, `css/style.css`: **ne szerkeszd itt**, a `Learn_keret`-ből jön:
+`node tools/keret-masolas.mjs ../Learn_Nyelvtanfelv`), saját feladatcsomaggal (`js/pack`) és játéktartalommal (`js/game`).
+
+**Állapot: 1. fázis (váz).** Fut az app egy próbatípussal: **F8 Betűrend** (4 altípus, 3 szint). A többi típus a terv
+(`plans/nyelvtanfelv-terv.md`, a workspace-ben) 2.–4. fázisában jön.
+
+## Futtatás és tesztek
+- Helyi próba: `python -m http.server` a mappában, majd `http://localhost:8000`. (A `file://` nem jó, a modulok miatt.)
+- Tesztek (a `Learn_keret` mappából): `node tools/tesztek.mjs ../Learn_Nyelvtanfelv`; csak a csomag-ellenőrzés: `node tools/pack-ellenorzes.mjs ../Learn_Nyelvtanfelv`.
+- Mintafeladatok: `node tests/sample.mjs F8`.
+
+## Szerkezet
+- `js/pack/types/` egy típus egy fájl (`{ id, name, island, subs:[{ id, name, minLvl, maxLvl, gen(rng, lvl) }] }`), a `types/index.js` tartja nyilván.
+- `js/pack/lexicon/` a szólisták (csak szavak). `js/pack/abc.js` a magyar betűrend (kétjegyű betűkkel).
+- `js/pack/check.js` az ellenőrzés (DOM nélkül; az **ékezet számít**, a kisbetű/nagybetű és a szóköz nem). `answer-ui.js` a válaszfelületek, köztük a csomag-szintű **`fields`** (több szövegmező).
+- `sw.js`: új fájl esetén a `SHELL` listába is be kell venni, és emelni a `VERSION`-t (a `tests/sw.test.mjs` ellenőrzi).
+- A felhő: a közös `learn` Firebase, saját ág: `families/{család}/apps/nyelvtanfelv` (`js/game/config.js`).
+
+## Nyitott (a terv szerint későbbi fázis)
+- Az avatar-/hajó-/háttértárgyak még a Matek űrtémáját viszik át (`js/game/cosmetics-catalog.js`, `ranks.js`) – szigetes átnevezés az 5. fázisban.
+- `FIREBASE.md`, súgó-oldal, böngészős és iPades próba: az 5.–6. fázisban.

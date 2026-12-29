@@ -1,0 +1,9 @@
+// ===== Szigetleírások gyerekeknek (F1 súgó) =====
+// Minden szigethez: rövid bemutató (mit gyakorolsz itt), egy példafeladat és egy jó tanács.
+export const ISLAND_INFO = {
+  F8: {
+    about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: megkeresed az elsőt, az utolsót, a következőt, vagy megszámozod az egész sort.",
+    example: "Sára, Tamás, Zita, Ábel, Szabolcs, András – melyik a betűrend szerinti 4. név?",
+    tip: "Ha két szó ugyanazzal a betűvel kezdődik, nézd a másodikat! A cs, sz, gy, ny, ly, ty, zs, dz egy betű, és a párja (c, s, g …) után jön.",
+  },
+};

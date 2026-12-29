@@ -1,0 +1,32 @@
+// ===== Válasz ellenőrzése (DOM nélkül, tesztelhető) =====
+// Nyelvtani app: az ÉKEZET számít (kör ≠ kor), a kis- és nagybetű nem, a felesleges szóköz nem.
+// A szótár-alapú elfogadás (több jó megoldású feladatok) a „valid” függvényen át jön (terv 5. pont): { accept(fieldIndex, text) → bool }.
+
+export const norm = s => String(s ?? "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+
+// Visszaad: { ok, parts? } – a „fields” típusnál mezőnként is megmondja, melyik jó
+export function checkAnswer(ans, input, extra = {}) {
+  switch (ans.kind) {
+    case "choice": return { ok: input === ans.value };
+    case "fields": {
+      if (!Array.isArray(input) || input.length !== ans.value.length) return { ok: false };
+      const parts = ans.value.map((v, i) => {
+        const got = norm(input[i]);
+        return got !== "" && (got === norm(v) || (ans.alts?.[i] || []).some(a => norm(a) === got) || !!extra.valid?.(i, got));
+      });
+      return { ok: parts.every(Boolean), parts };
+    }
+  }
+  return { ok: false };
+}
+
+// A felhasználó válaszának szöveges alakja (hibanaplóhoz, magyarázathoz)
+export function answerText(ans, input) {
+  if (input == null) return "–";
+  switch (ans.kind) {
+    case "choice": return ans.options[input] ?? "–";
+    case "fields": return Array.isArray(input) ? input.map(x => String(x).trim() || "–").join(", ") : "–";
+  }
+  return String(input);
+}
+export const correctText = ans => ans.kind === "choice" ? String(ans.options[ans.value]) : ans.value.join(", ");

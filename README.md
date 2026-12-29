@@ -4,7 +4,7 @@
 ugyanaz a közös keret (`js/core`, `js/shell`, `css/style.css`: **ne szerkeszd itt**, a `Learn_keret`-ből jön:
 `node tools/keret-masolas.mjs ../Learn_Nyelvtanfelv`), saját feladatcsomaggal (`js/pack`) és játéktartalommal (`js/game`).
 
-**Állapot: 2. fázis folyamatban.** Kész típusok: **F3 Szólások, közmondások** (4 altípus, `lexicon/szolasok.js`), **F4 Rokon és ellentétes szavak** (3 altípus, szótár: `lexicon/rokon.js`) és **F8 Betűrend** (4 altípus, 3 szint). A többi típus a terv
+**Állapot: 2. fázis folyamatban.** Kész típusok: **F3 Szólások, közmondások** (4 altípus, `lexicon/szolasok.js`), **F4 Rokon és ellentétes szavak** (3 altípus, szótár: `lexicon/rokon.js`) és **F13 Kakukktojás** (2 altípus, `lexicon/kategoriak.js`) és **F8 Betűrend** (4 altípus, 3 szint). A többi típus a terv
 (`plans/nyelvtanfelv-terv.md`, a workspace-ben) 2.–4. fázisában jön.
 
 ## Futtatás és tesztek

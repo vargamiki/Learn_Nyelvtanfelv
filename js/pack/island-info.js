@@ -11,6 +11,11 @@ export const ISLAND_INFO = {
     example: "Melyik szó ellentétes jelentésű ezzel: mély?",
     tip: "Gondolj egy mondatra a szóval! A rokon értelmű szó kicserélhető benne, az ellentét pontosan az ellenkezőjét mondja.",
   },
+  F13: {
+    about: "A Kakukktojás-szigeten szavak csoportjait nézed: megtalálod azt a szót, amelyik nem illik a többi közé.",
+    example: "asztal, szék, szekrény, sas – melyik nem bútor?",
+    tip: "Keresd meg, mi a közös a legtöbb szóban, és adj nevet a csoportnak! Aztán nézd meg, melyik szó marad ki belőle.",
+  },
   F8: {
     about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: megkeresed az elsőt, az utolsót, a következőt, vagy megszámozod az egész sort.",
     example: "Sára, Tamás, Zita, Ábel, Szabolcs, András – melyik a betűrend szerinti 4. név?",

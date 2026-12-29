@@ -96,6 +96,7 @@ t("a szópár: a megoldás ugyanazt a szabályt követi, a hibás lehetőségek 
     assert.ok(g && es.every(Boolean));
     const notable = [...g.types].filter(x => x !== "egy"), ans = es[A.value];
     const shared = [...g.types].filter(x => ans.types.has(x) && (x !== "egy" || !notable.length)); // az „egy mássalhangzó” csak akkor szabály, ha más nincs
+    if (lvl === 1) assert.ok(es.every(e => e.syl.length === g.syl.length), `${g.word}: az 1. szinten azonos szótagszám kell`);
     assert.ok(shared.length >= 1, `${g.word} – ${ans.word}: nincs közös szabály`);
     es.forEach((e, k) => { if (k !== A.value) assert.ok(!notable.some(x => e.types.has(x)) && !shared.some(x => e.types.has(x)), `${g.word}: a(z) ${e.word} is illik`); });
   }

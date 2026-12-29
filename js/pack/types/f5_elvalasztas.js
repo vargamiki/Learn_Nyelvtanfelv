@@ -64,15 +64,15 @@ const pairSub = { id: "szabalypar", name: "Melyik szót választjuk el ugyanúgy
   for (let tries = 0; tries < 600; tries++) {
     const G = rng.pick(MULTI), M = rng.pick(mainTypes(G)), notable = new Set(typesOf(G).filter(NOTABLE));
     if (notable.size > 1) continue; // a kiinduló szónak egyetlen szabálya legyen, különben nem egyértelmű a pár
-    const As = MULTI.filter(e => e !== G && e.types.has(M) && !typesOf(e).some(t => NOTABLE(t) && t !== M) && !e.word.startsWith(G.word) && !G.word.startsWith(e.word));
-    const Ds = MULTI.filter(e => e !== G && !e.types.has(M) && ![...e.types].some(t => notable.has(t)));
+    const As = MULTI.filter(e => e !== G && e.types.has(M) && !typesOf(e).some(t => NOTABLE(t) && t !== M) && !e.word.startsWith(G.word) && !G.word.startsWith(e.word) && (lvl > 1 || e.syl.length === G.syl.length)); // az 1. szinten azonos szótagszám: ne a szótagszám tűnjön szabálynak
+    const Ds = MULTI.filter(e => e !== G && !e.types.has(M) && ![...e.types].some(t => notable.has(t)) && (lvl > 1 || e.syl.length === G.syl.length));
     if (!As.length || Ds.length < n - 1) continue;
     const A = rng.pick(As), options = rng.shuffle([A.word, ...rng.sample(Ds, n - 1).map(d => d.word)]);
     if (new Set(options).size !== n) continue;
     const hint = "Szótagold mindkét szót, és nézd meg, hány mássalhangzó van a magánhangzók között, és milyenek.";
     const help = [hint, `A(z) ${q(G.word)} szónak ${G.syl.length} szótagja van.`, ruleLine(M, A.hy), `Keresd azt a szót, amelyben ugyanez történik: ${esc(RULE_NAME[M])}.`];
     const steps = [`${q(G.word)} → ${q(G.hy)}, ${q(A.word)} → ${q(A.hy)}. Mindkettőben ugyanaz a szabály: ${esc(RULE_NAME[M])}. ${esc(RULES[M].text)}`];
-    return { q: `Melyik szót kell ugyanazon szabály szerint elválasztani, mint ezt: ${q(G.word)}?`, ans: { kind: "choice", options, value: options.indexOf(A.word) }, hint, help, steps };
+    return { q: `Melyik szót kell ugyanazon szabály szerint elválasztani, mint ezt: ${q(G.word)}?${lvl < 3 ? "<br>Nézd meg, mi van a magánhangzók között." : ""}`, ans: { kind: "choice", options, value: options.indexOf(A.word) }, hint, help, steps };
   }
   throw new Error("F5.szabalypar: nem sikerült párt építeni");
 } };

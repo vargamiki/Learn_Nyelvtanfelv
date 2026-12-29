@@ -26,6 +26,11 @@ export const ISLAND_INFO = {
     example: "fogyasztjuk, hullajtyuk, fagyasztjuk – melyik szó hibás?",
     tip: "Mondd ki a szót szótagolva! Gondold végig a szó szerkezetét: melyik az ige töve, melyik a rag, hol van j vagy ly, hosszú vagy rövid betű.",
   },
+  F10: {
+    about: "Az Alak-szigeten az igék alakjaival játszol: kiválasztod vagy beírod azt az alakot, amelyik illik a mondat elejéhez, az időhöz és a személyhöz.",
+    example: "Bárcsak ___ (elmegy – mi) a tengerhez! Melyik alak illik ide?",
+    tip: "Először nézd meg a mondat első szavát: óhajt, kérést vagy tényt mond? Aztán nézd meg, ki csinálja, és mikor történik!",
+  },
   F8: {
     about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: megkeresed az elsőt, az utolsót, a következőt, vagy megszámozod az egész sort.",
     example: "Sára, Tamás, Zita, Ábel, Szabolcs, András – melyik a betűrend szerinti 4. név?",

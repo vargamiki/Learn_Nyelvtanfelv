@@ -1,7 +1,7 @@
 // ===== Service worker: offline működés =====
 // Az app fájljait gyorsítótárba tesszük; frissítéskor a VERSION-t növeld, hogy az új változat betöltődjön.
 // A SHELL listának tartalmaznia kell minden js/ fájlt (a tests/sw.test.mjs ellenőrzi).
-const VERSION = "betusziget-v10";
+const VERSION = "betusziget-v11";
 const SHELL = [
   "./",
   "index.html",
@@ -29,6 +29,7 @@ const SHELL = [
   "js/core/local-save.js",
   "js/core/modal.js",
   "js/core/pack-contract.js",
+  "js/core/profiles.js",
   "js/core/progress.js",
   "js/core/retry.js",
   "js/core/rng.js",
@@ -92,6 +93,7 @@ const SHELL = [
   "js/shell/parent-tabs.js",
   "js/shell/play.js",
   "js/shell/players.js",
+  "js/shell/profile-sync.js",
   "js/shell/room-ui.js",
   "js/shell/settings-defs.js",
   "js/shell/user.js",

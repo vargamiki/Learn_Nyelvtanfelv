@@ -1,9 +1,9 @@
 {
   "keret": "keretrendszer",
-  "verzio": "1.22.0",
-  "commit": "37f56bc",
+  "verzio": "1.23.0",
+  "commit": "63cfd5c",
   "datum": "2026-12-29",
-  "ujjlenyomat": "d7dd0cf62768489c7ddb764943dc4a8199ea060ece52dba06c090688489ae41e",
+  "ujjlenyomat": "e10c08cf600b457723eb6b29cb2d0a7d8bef8121892b4ea9e5fc732bc75356ab",
   "fajlok": [
     "js/core/answer-spec.js",
     "js/core/answer-ui.js",
@@ -26,6 +26,7 @@
     "js/core/local-save.js",
     "js/core/modal.js",
     "js/core/pack-contract.js",
+    "js/core/profiles.js",
     "js/core/progress.js",
     "js/core/retry.js",
     "js/core/rng.js",
@@ -55,6 +56,7 @@
     "js/shell/parent-tabs.js",
     "js/shell/play.js",
     "js/shell/players.js",
+    "js/shell/profile-sync.js",
     "js/shell/room-ui.js",
     "js/shell/settings-defs.js",
     "js/shell/user.js",

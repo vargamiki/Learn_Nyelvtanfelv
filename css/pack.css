@@ -1,0 +1,15 @@
+/* A Betűsziget saját stílusa (a css/style.css a keret másolata, azt itt nem szerkesztjük) */
+/* Betűrend: bal oldalt a szavak, jobb oldalt a számozott üres mezők */
+.ord { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px 20px; margin-top: 14px; max-width: 520px; }
+.ord-pool, .ord-slots { display: grid; gap: 8px; align-content: start; }
+.ord-home, .ord-box { height: 52px; min-width: 0; border-radius: 14px; }
+.ord-slot { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 6px; }
+.ord-n { font-size: 20px; font-weight: 900; color: var(--soft); text-align: right; }
+.ord-box { box-shadow: inset 0 0 0 3px #cbd5e1; background: #f8fafc; }
+.ord-box.over { box-shadow: inset 0 0 0 3px var(--pri); background: var(--pri-soft); }
+/* touch-action: a szó húzása ne görgesse az oldalt */
+.ord .tile { width: 100%; height: 48px; min-width: 0; padding: 4px 6px; font-size: 20px; justify-content: center; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ord .tile.drag { position: relative; z-index: 20; cursor: grabbing; box-shadow: 0 10px 20px rgba(0, 0, 0, .25); }
+.ord .tile.wrong { border-color: var(--bad); background: var(--badbg); box-shadow: 0 4px 0 var(--bad); }
+.ord .tile:disabled { cursor: default; opacity: 1; }
+@media (max-width: 480px) { .ord { gap: 8px 10px; } .ord .tile { font-size: 16px; padding: 4px 2px; } }

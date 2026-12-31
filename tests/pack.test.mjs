@@ -41,6 +41,15 @@ assert.deepEqual(PACK.makeTask(again, rng, u).solution, bad.solution);
 PACK.record(u, bad, 1);
 assert.equal(PACK.review.count(u), 0);
 
+// egy azóta kivett altípus a régi mentésben: nem omlik össze, és nem kerül a körökbe
+{
+  const old = PACK.normUser({ types: {}, subs: { "F8:ranks": { n: 3, due: 1, last: [0, 0, 0] } }, review: [{ topic: "F8", sub: "ranks", level: 2, seed: 7 }] });
+  assert.equal(PACK.review.count(old), 0);
+  assert.deepEqual(PACK.review.plan(old, 5, rng), []);
+  assert.ok(planMission(old, rng, 10).every(x => x.sub !== "ranks"));
+  assert.notEqual(PACK.makeTask({ topic: "F8", sub: "ranks", level: 2, seed: 7 }, rng, old).sub, "ranks");
+}
+
 // napi küldetés: a megadott számú, érvényes feladat
 const plan = planMission(u, rng, 10);
 assert.equal(plan.length, 10);

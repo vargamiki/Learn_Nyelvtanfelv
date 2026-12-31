@@ -1,6 +1,6 @@
 // ===== F8 – Betűrend =====
 // A hivatalos lapok betűrendes feladatai: „írd le az 1., 4. és 6. nevet”, „melyik szó az első / az utolsó”,
-// „melyik szó követi közvetlenül …”, „számozd be a szavakat betűrendbe”.
+// „számozd be a szavakat betűrendbe” (ezt itt a szavak sorba húzása váltja ki).
 // Szintek: 1 = az első betű dönt; 2 = van két azonos kezdőbetűs szó (a második betű dönt);
 // 3 = az első két betű is azonos (vagy kétjegyű betű: cs, sz, gy …) – itt dől el, ki ismeri a magyar abc-t.
 import { abcSort, lead, abcKey } from "../abc.js";
@@ -38,7 +38,7 @@ export function pickSet(rng, pool, n, lvl) {
   throw new Error(`F8: nem sikerült ${n} szót választani a(z) ${lvl}. szinthez`);
 }
 
-const chips = (words, hl) => `<div class="chips" style="gap:8px;margin:8px 0">${words.map(x => `<span class="chip" style="font-size:1.1em${x === hl ? ";outline:3px solid var(--pri)" : ""}">${esc(x)}</span>`).join("")}</div>`;
+const chips = words => `<div class="chips" style="gap:8px;margin:8px 0">${words.map(x => `<span class="chip" style="font-size:1.1em">${esc(x)}</span>`).join("")}</div>`;
 const fmtList = ws => ws.map(x => `<b>${esc(x)}</b>`).join(" → ");
 const ordinal = n => `${n}.`;
 
@@ -79,24 +79,16 @@ const SUBS = [
       hint: "Nézd az első betűt! Ha egyforma, jön a második.", help: help(set, lvl), steps: sortedSteps(sorted),
     };
   } },
-  // 3) Melyik szó követi közvetlenül …
-  { id: "after", name: "Melyik szó követi közvetlenül?", minLvl: 1, gen(rng, lvl) {
-    const { set, sorted } = base(rng, lvl, 5);
-    const i = rng.int(0, 3), target = sorted[i], next = sorted[i + 1];
-    const options = rng.shuffle(set.filter(x => x !== target));
+  // 3) Rakd sorba: öt szó húzása öt üres mezőbe
+  // Az azonosító a régi feladaté („Melyik szó követi közvetlenül?”): a mentett haladás és az ismétlő kör erre hivatkozik.
+  { id: "after", name: "Rakd betűrendbe a szavakat!", minLvl: 1, gen(rng, lvl) {
+    const { P, set, sorted } = base(rng, lvl, 5);
+    // a felkínált sorrend soha ne legyen eleve jó
+    const options = set.every((x, i) => x === sorted[i]) ? [...set.slice(1), set[0]] : set;
     return {
-      q: `Melyik szó követi <b>közvetlenül</b> a betűrendben a(z) <b>${esc(target)}</b> szót?${chips(set, target)}`,
-      ans: { kind: "choice", options, value: options.indexOf(next) },
-      hint: "Rendezd sorba magadban a szavakat, és nézd, ki áll a szó mögött.", help: help(set, lvl), steps: sortedSteps(sorted),
-    };
-  } },
-  // 4) Számozd be betűrendbe
-  { id: "ranks", name: "Számozd be a szavakat!", minLvl: 2, gen(rng, lvl) {
-    const n = lvl === 2 ? 4 : 5, { set, sorted } = base(rng, lvl, n);
-    return {
-      q: `Számozd be a szavakat <b>betűrendbe</b>! Az <b>1</b> kerül a betűrendben az első szóhoz, az <b>${n}</b> az utolsóhoz.`,
-      ans: { kind: "fields", labels: set, value: set.map(x => String(sorted.indexOf(x) + 1)), numeric: true },
-      hint: "Előbb keresd meg az elsőt, aztán a következőt.", help: help(set, lvl), steps: sortedSteps(sorted),
+      q: `Húzd a ${P.plural === "nevek" ? "neveket" : "szavakat"} <b>betűrendbe</b>! Az <b>1.</b> mezőbe az kerül, amelyik a betűrendben az első.`,
+      ans: { kind: "order", options, value: sorted },
+      hint: "Előbb keresd meg az elsőt, aztán a maradékból megint az elsőt.", help: help(set, lvl), steps: sortedSteps(sorted),
     };
   } },
 ];

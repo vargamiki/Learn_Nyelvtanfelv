@@ -1,6 +1,6 @@
 // ===== Betűsziget csomag: a 4. osztályos magyar nyelvi felvételi feladatai a közös vázhoz =====
 // A váz (js/shell) csak ezen az objektumon keresztül éri el a feladatokat (szerződés: Learn_keret/docs/tananyagcsatlakozo.md).
-import { TYPES, COMING, typeById, makeTask as makeRaw } from "./types/index.js";
+import { TYPES, COMING, typeById, hasSub, makeTask as makeRaw } from "./types/index.js";
 import { checkAnswer, answerText, correctText } from "./check.js";
 import { plain } from "./util.js";
 import { helpSteps } from "./helpmask.js";
@@ -43,7 +43,7 @@ export const PACK = {
   plan: (u, n, rng, allowed) => planMission(u, rng, n, allowed),
   makeTask(item, rng, u) {
     const T = typeById(item.topic), level = item.level || typeLvl(u, T.id);
-    const sub = item.sub || pickSub(u, T, level, rng);
+    const sub = hasSub(T.id, item.sub) ? item.sub : pickSub(u, T, level, rng); // kivett altípus helyett másik jön
     // minden feladat saját magból (seed) generálódik – így egy elrontott feladat az ismétlő körben pontosan ugyanígy jön újra
     const seed = item.seed != null ? item.seed : (Math.floor(rng.next() * 2147483646) + 1);
     const t = makeRaw(T, sub, level, makeRng(seed)), S = T.subs.find(s => s.id === sub);

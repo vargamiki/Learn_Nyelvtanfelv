@@ -37,11 +37,4 @@ assert.ok(inputs.every(i => i.disabled && i.classList.contains("right")));
 
 // ékezetes betűk gombsora van
 assert.ok(root.querySelector(".xkeys"), "ékezetes billentyűk a szövegmezők alatt");
-
-// számozós változat: csak számjegy írható
-const rank = PACK.makeTask({ topic: "F8", sub: "ranks", level: 2, seed: 3 }, makeRng(1), PACK.newUser());
-const r2 = box(), ui2 = rank.render(r2, io()), ins = r2.querySelectorAll("input");
-ins[0].value = "a1b"; ins[0].dispatchEvent(new Event("input"));
-assert.equal(ins[0].value, "1");
-assert.equal(ins[0].inputMode, "numeric");
 console.log("fields-ui.test: rendben");

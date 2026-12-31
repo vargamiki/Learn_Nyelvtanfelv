@@ -1,6 +1,6 @@
 // ===== Betűsziget csomag: szigetenkénti haladás (csillagok, szintek), altípus-választás, küldetésterv =====
 // DOM nélkül, Node-ban is tesztelhető. Az általános részek (pont, napi összesítő, sorozat) a közös keretben vannak.
-import { TYPES, typeById, subsFor } from "./types/index.js";
+import { TYPES, hasSub, subsFor } from "./types/index.js";
 import { dayNum } from "../core/dates.js";
 import { newItem, srsStep, accuracy } from "../core/srs.js";
 
@@ -40,8 +40,8 @@ export function planMission(u, rng, n = 10, allowed = null, today = dayNum()) {
   const nReview = n - nFocus - nSurprise;
   const plan = [];
   // ismétlés: esedékes altípusok, a legrégebben esedékes elöl
-  const due = Object.entries(u.subs).filter(([k, s]) => s.n && s.due && s.due <= today && types.some(T => k.startsWith(T.id + ":"))).sort((a, b) => a[1].due - b[1].due);
-  due.slice(0, nReview).forEach(([k]) => { const [T, s] = k.split(":"); if (typeById(T)) plan.push({ topic: T, sub: s, kind: "review" }); });
+  const due = Object.entries(u.subs).filter(([k, s]) => s.n && s.due && s.due <= today && types.some(T => k.startsWith(T.id + ":")) && hasSub(...k.split(":"))).sort((a, b) => a[1].due - b[1].due);
+  due.slice(0, nReview).forEach(([k]) => { const [T, s] = k.split(":"); plan.push({ topic: T, sub: s, kind: "review" }); });
   // fókusz: a kevesebb csillagos típusok nagyobb eséllyel
   const fw = types.map(T => 4 - typeState(u, T.id).stars + (Object.keys(u.subs).some(k => k.startsWith(T.id + ":")) ? 0 : 1));
   const pickType = ws => { let r = rng.next() * ws.reduce((a, b) => a + b, 0); for (let i = 0; i < types.length; i++) { r -= ws[i]; if (r <= 0) return types[i]; } return types[0]; };
@@ -78,9 +78,9 @@ export function reviewNote(u, task, r) {
   if (r === 1) { if (i >= 0) L.splice(i, 1); return; }
   if (r === 0 && i < 0) { L.push({ topic: task.topic, sub: task.sub, level: task.level, seed: task.seed }); if (L.length > REVIEW_MAX) L.splice(0, L.length - REVIEW_MAX); }
 }
-export const reviewCount = (u, allowed) => reviewList(u).filter(x => typeById(x.topic) && (!allowed || allowed.includes(x.topic))).length;
+export const reviewCount = (u, allowed) => reviewList(u).filter(x => hasSub(x.topic, x.sub) && (!allowed || allowed.includes(x.topic))).length;
 export function planReview(u, n, rng, allowed) {
-  return rng.shuffle(reviewList(u).filter(x => typeById(x.topic) && (!allowed || allowed.includes(x.topic)))).slice(0, n)
+  return rng.shuffle(reviewList(u).filter(x => hasSub(x.topic, x.sub) && (!allowed || allowed.includes(x.topic)))).slice(0, n)
     .map(x => ({ topic: x.topic, sub: x.sub, level: x.level, seed: x.seed }));
 }
 

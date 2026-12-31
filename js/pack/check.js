@@ -8,6 +8,12 @@ export const norm = s => String(s ?? "").normalize("NFC").trim().replace(/\s+/g,
 export function checkAnswer(ans, input, extra = {}) {
   switch (ans.kind) {
     case "choice": return { ok: input === ans.value };
+    // order: a szavak a mezők sorrendjében; mindegyiknek a saját helyén kell állnia
+    case "order": {
+      if (!Array.isArray(input) || input.length !== ans.value.length) return { ok: false };
+      const parts = input.map((x, i) => x === ans.value[i]);
+      return { ok: parts.every(Boolean), parts };
+    }
     case "fields": {
       if (!Array.isArray(input) || input.length !== ans.value.length) return { ok: false };
       const fits = (i, got) => got !== "" && (got === norm(ans.value[i]) || (ans.alts?.[i] || []).some(a => norm(a) === got) || !!extra.valid?.(i, got));
@@ -30,8 +36,9 @@ export function answerText(ans, input) {
   if (input == null) return "–";
   switch (ans.kind) {
     case "choice": return ans.options[input] ?? "–";
+    case "order": return Array.isArray(input) ? input.join(" → ") : "–";
     case "fields": return Array.isArray(input) ? input.map(x => String(x).trim() || "–").join(", ") : "–";
   }
   return String(input);
 }
-export const correctText = ans => ans.kind === "choice" ? String(ans.options[ans.value]) : ans.value.join(", ");
+export const correctText = ans => ans.kind === "choice" ? String(ans.options[ans.value]) : ans.value.join(ans.kind === "order" ? " → " : ", ");

@@ -6,10 +6,12 @@ import { HUNGARIAN_KEYS } from "../core/answer-spec.js";
 import { el, btn } from "../core/dom.js";
 import { esc } from "./util.js";
 import { checkAnswer } from "./check.js";
+import { orderUI } from "./order-ui.js";
 
 export function renderAnswer(A, box, io) {
   if (A.kind === "choice") return choiceUI(box, io, { options: A.options, correct: A.value, getValue: (_, index) => index, shortcuts: false });
   if (A.kind === "fields") return fieldsUI(A, box, io);
+  if (A.kind === "order") return orderUI(A, box, io);
   throw new Error(`Ismeretlen válaszfajta: ${A.kind}`);
 }
 
@@ -19,12 +21,11 @@ function fieldsUI(A, box, io) {
   const rows = el("div", "fields"), inputs = [];
   let active = null;
   A.value.forEach((_, k) => {
-    const row = el("div", "ans-row"), i = el("input", A.numeric ? "ans-in short" : "typeinp");
+    const row = el("div", "ans-row"), i = el("input", "typeinp");
     i.type = "text"; i.autocomplete = "off"; i.autocapitalize = "off"; i.spellcheck = false; i.setAttribute("autocorrect", "off");
     i.setAttribute("aria-label", A.labels?.[k] ?? `${k + 1}. mező`);
-    if (A.numeric) { i.inputMode = "numeric"; i.maxLength = 2; }
     i.addEventListener("focus", () => { active = i; });
-    i.addEventListener("input", () => { if (A.numeric) i.value = i.value.replace(/\D/g, ""); i.classList.remove("wrong"); });
+    i.addEventListener("input", () => { i.classList.remove("wrong"); });
     i.addEventListener("keydown", e => {
       if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
       e.preventDefault();
@@ -51,7 +52,7 @@ function fieldsUI(A, box, io) {
     });
     box.append(bar);
   }
-  const ui = { auto: false, empty: A.numeric ? "Számozd be mindegyik szót!" : "Írj be mindegyik mezőbe!", inputs };
+  const ui = { auto: false, empty: "Írj be mindegyik mezőbe!", inputs };
   ui.read = () => (inputs.some(i => !i.value.trim()) ? null : inputs.map(i => i.value.trim()));
   ui.markWrong = () => {
     const parts = checkAnswer(A, inputs.map(i => i.value)).parts || [];

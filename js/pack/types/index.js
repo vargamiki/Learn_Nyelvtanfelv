@@ -19,6 +19,9 @@ export const COMING = [];
 
 export const typeById = id => TYPES.find(t => t.id === id);
 
+// Megvan-e még az altípus? (a mentésben egy azóta kivett feladat is szerepelhet)
+export const hasSub = (topic, sub) => !!typeById(topic)?.subs.some(s => s.id === sub);
+
 // Elérhető altípusok egy szinten (minLvl / maxLvl szerint)
 export const subsFor = (T, lvl) => T.subs.filter(s => (s.minLvl || 1) <= lvl && (s.maxLvl || 3) >= lvl);
 

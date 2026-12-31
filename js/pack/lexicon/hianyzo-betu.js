@@ -36,7 +36,7 @@ export const VOWEL = [
   W("mez[ő]", "ö", "füves, virágos terület"),
   W("d[i]ó", "í", "kemény héjú termés, bejglibe is teszik"),
   W("r[i]gó", "í", "sárga csőrű, szépen fütyülő madár"),
-  W("víz[i]ló", "í", "nagy testű afrikai állat, sokat van a folyóban"),
+  W("víz[i]ló", "í", "nagy testű afrikai állat, a nap nagy részét a folyóban tölti"),
   W("dar[u]", "ú", "hosszú lábú, nagy vándormadár"),
   W("gyal[u]", "ú", "az asztalos szerszáma, a deszkát simítja vele"),
   W("mind[i]g", "í", "soha nem marad el, nincs kivétel"),

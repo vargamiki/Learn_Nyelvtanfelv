@@ -13,7 +13,7 @@ export const SCRAMBLE = [
   J("cserje", "bokor, alacsony fás növény"),
   J("folyosó", "az iskolában innen nyílnak a termek"),
   J("keselyű", "nagy testű, dögevő madár"),
-  J("hajnal", "a napfelkelte ideje"),
+  J("hajnal", "napfelkelte előtt, amikor világosodni kezd"),
   J("gereblye", "fogas kerti szerszám, levelet gyűjtenek vele"),
   J("kölyök", "állat kicsinye"),
   J("bagoly", "éjszaka vadászó, nagy szemű madár"),

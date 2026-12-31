@@ -37,4 +37,13 @@ assert.ok(inputs.every(i => i.disabled && i.classList.contains("right")));
 
 // ékezetes betűk gombsora van
 assert.ok(root.querySelector(".xkeys"), "ékezetes billentyűk a szövegmezők alatt");
+// a mező osztályának van stílusa: hibásnál piros keret és halványpiros háttér, és ez a fókusz stílusa után áll
+const { readFileSync } = await import("node:fs");
+const css = ["style.css", "pack.css"].map(f => readFileSync(new URL(`../css/${f}`, import.meta.url), "utf8")).join("\n");
+const cls = inputs[0].className.split(" ")[0], wrongRule = css.match(new RegExp(`\\.${cls}\\.wrong[^{]*\\{([^}]*)\\}`));
+assert.ok(wrongRule, `.${cls}.wrong: nincs stílusa`);
+assert.match(wrongRule[1], /border-color: var\(--bad\)/);
+assert.match(wrongRule[1], /background: var\(--badbg\)/);
+assert.ok(css.lastIndexOf(`.${cls}.wrong`) > css.lastIndexOf(`.${cls}:focus {`), "a piros a fókuszban lévő mezőn is látszik");
+
 console.log("fields-ui.test: rendben");

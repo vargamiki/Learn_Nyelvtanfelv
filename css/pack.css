@@ -1,4 +1,7 @@
 /* A Betűsziget saját stílusa (a css/style.css a keret másolata, azt itt nem szerkesztjük) */
+/* Szövegmezők a felirat mellett (answer kind: "fields"); a színek és a hibás jelölés a keret .typeinp stílusából jönnek */
+.fields { display: grid; gap: 10px; }
+.fields .typeinp { flex: 1 1 180px; width: auto; min-width: 0; max-width: 340px; margin: 0; padding: 8px 14px; font-size: 24px; text-align: left; border-radius: 14px; }
 /* Betűrend: bal oldalt a szavak, jobb oldalt a számozott üres mezők */
 .ord { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 12px 20px; margin-top: 14px; max-width: 520px; }
 .ord-pool, .ord-slots { display: grid; gap: 8px; align-content: start; }

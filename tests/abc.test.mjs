@@ -41,32 +41,40 @@ t("F8: minden altípus minden szinten 300 mintát ad, a megoldás a saját ellen
   for (const lvl of [1, 2, 3]) for (const S of subsFor(T, lvl)) for (let seed = 1; seed <= 300; seed++) {
     const task = makeTask(T, S.id, lvl, makeRng(seed)), A = task.ans;
     assert.ok(task.q && task.hint && task.help.length >= 2 && task.steps.length, `${S.id} L${lvl}: hiányos mezők`);
-    assert.ok(checkAnswer(A, A.kind === "choice" ? A.value : A.value.slice()).ok, `${S.id} L${lvl} #${seed}: a megoldás nem jó`);
-    if (A.kind === "choice") {
-      assert.equal(new Set(A.options).size, A.options.length, "ismétlődő válaszlehetőség");
-      assert.ok(!checkAnswer(A, (A.value + 1) % A.options.length).ok, "rossz választ elfogadott");
-    } else {
-      assert.ok(!checkAnswer(A, A.value.map((v, i) => i === 0 ? v + "x" : v)).ok, "rossz mezőt elfogadott");
-      assert.deepEqual(checkAnswer(A, A.value.map((v, i) => i === 0 ? "" : v)).parts?.[0], false);
-    }
+    assert.ok(checkAnswer(A, A.value.slice()).ok, `${S.id} L${lvl} #${seed}: a megoldás nem jó`);
+    if (A.kind === "order") assert.equal(new Set(A.options).size, A.options.length, "ismétlődő szó");
+    assert.ok(!checkAnswer(A, A.value.map((v, i) => i === 0 ? v + "x" : v)).ok, "rossz mezőt elfogadott");
+    assert.deepEqual(checkAnswer(A, A.value.map((v, i) => i === 0 ? "" : v)).parts?.[0], false);
     count++;
   }
-  assert.ok(count >= 3 * 300);
+  assert.equal(count, 2 * 3 * 300);
+});
+t("F8: két feladat van: hat személynévből három leírása, és öt szó sorba rakása", () => {
+  const T = typeById("F8"), names = new Set(ABC_POOLS.names.words);
+  assert.deepEqual(T.subs.map(s => s.id), ["nth", "after"]);
+  for (const lvl of [1, 2, 3]) for (let seed = 1; seed <= 200; seed++) {
+    const o = makeTask(T, "after", lvl, makeRng(seed)).ans;
+    assert.equal(o.kind, "order"); assert.equal(o.value.length, 5);
+    const { q, ans } = makeTask(T, "nth", lvl, makeRng(seed));
+    const shown = [...q.matchAll(/<span class="chip"[^>]*>([^<]+)</g)].map(m => m[1]), sorted = abcSort(shown);
+    assert.equal(shown.length, 6); assert.ok(shown.every(x => names.has(x)), `nem személynév: ${shown}`);
+    assert.deepEqual(ans.value, ans.labels.map(l => sorted[parseInt(l, 10) - 1]));
+  }
 });
 t("F8: a szint tényleg a megfelelő betűnél dönt", () => {
   const T = typeById("F8");
   for (let seed = 1; seed <= 200; seed++) {
-    const a = makeTask(T, "edge", 1, makeRng(seed)).ans.options;
+    const a = makeTask(T, "after", 1, makeRng(seed)).ans.options;
     assert.equal(new Set(a.map(w => lead(w, 1))).size, a.length, "1. szint: azonos kezdőbetű");
-    const b = makeTask(T, "edge", 2, makeRng(seed)).ans.options;
+    const b = makeTask(T, "after", 2, makeRng(seed)).ans.options;
     assert.ok(new Set(b.map(w => lead(w, 1))).size < b.length, "2. szint: nincs azonos kezdőbetű");
-    const c = makeTask(T, "edge", 3, makeRng(seed)).ans.options;
+    const c = makeTask(T, "after", 3, makeRng(seed)).ans.options;
     assert.ok(new Set(c.map(w => lead(w, 2))).size < c.length, "3. szint: az első két betű nem azonos");
   }
 });
 t("ugyanabból a magból ugyanaz a feladat (ismétlő kör)", () => {
   const T = typeById("F8");
-  assert.deepEqual(makeTask(T, "nth", 2, makeRng(42)), makeTask(T, "nth", 2, makeRng(42)));
+  assert.deepEqual(makeTask(T, "after", 2, makeRng(42)), makeTask(T, "after", 2, makeRng(42)));
 });
 t("a fields ellenőrző: ékezet számít, kisbetű/szóköz nem", () => {
   const A = { kind: "fields", value: ["Ábel", "Szabolcs"] };

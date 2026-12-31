@@ -6,10 +6,10 @@ const { PACK } = await import("../js/pack/index.js");
 const { makeRng } = await import("../js/pack/util.js");
 
 const io = () => { const sent = []; return { sent, answering: () => true, submit() { sent.push(1); }, toast() {}, focus() {}, signal: new AbortController().signal }; };
-const task = PACK.makeTask({ topic: "F8", sub: "nth", level: 1, seed: 11 }, makeRng(1), PACK.newUser());
+const task = PACK.makeTask({ topic: "F3", sub: "bank", level: 2, seed: 11 }, makeRng(1), PACK.newUser());
 const root = box(), api = io(), ui = task.render(root, api);
 const inputs = root.querySelectorAll("input");
-assert.equal(inputs.length, 3, "három mező az 1., 4., 6. szóhoz");
+assert.equal(inputs.length, 3, "három mező a három szóláshoz");
 assert.equal(ui.read(), null, "üres mezőkkel nincs válasz");
 assert.match(ui.empty, /mindegyik/);
 

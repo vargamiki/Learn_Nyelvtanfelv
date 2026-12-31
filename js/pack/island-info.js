@@ -52,7 +52,7 @@ export const ISLAND_INFO = {
     tip: "Ne össze-vissza keress! Menj végig a sorokon, aztán az oszlopokon. A ritkább betűknél, például a z-nél vagy a gy-nél érdemes megállni.",
   },
   F8: {
-    about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: megkeresed az elsőt vagy az utolsót, vagy a helyükre húzod a szavakat.",
+    about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: öt szót húzol a helyére, vagy leírod, melyik név hányadik a sorban.",
     example: "Sára, Tamás, Zita, Ábel, Szabolcs, András – melyik a betűrend szerinti 4. név?",
     tip: "Ha két szó ugyanazzal a betűvel kezdődik, nézd a másodikat! A cs, sz, gy, ny, ly, ty, zs, dz egy betű, és a párja (c, s, g …) után jön.",
   },

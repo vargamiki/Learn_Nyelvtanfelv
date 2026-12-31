@@ -1,6 +1,6 @@
 // ===== F8 – Betűrend =====
-// A hivatalos lapok betűrendes feladatai: „írd le az 1., 4. és 6. nevet”, „melyik szó az első / az utolsó”,
-// „számozd be a szavakat betűrendbe” (ezt itt a szavak sorba húzása váltja ki).
+// Két feladat: hat személynév közül három megadott helyű leírása (a 2026/1. lap formája), és öt szó sorba húzása.
+// A hivatalos lapok többi kérdésformája (melyik az első / az utolsó; mi követi; számozás) szándékosan nincs benne.
 // Szintek: 1 = az első betű dönt; 2 = van két azonos kezdőbetűs szó (a második betű dönt);
 // 3 = az első két betű is azonos (vagy kétjegyű betű: cs, sz, gy …) – itt dől el, ki ismeri a magyar abc-t.
 import { abcSort, lead, abcKey } from "../abc.js";
@@ -40,7 +40,6 @@ export function pickSet(rng, pool, n, lvl) {
 
 const chips = words => `<div class="chips" style="gap:8px;margin:8px 0">${words.map(x => `<span class="chip" style="font-size:1.1em">${esc(x)}</span>`).join("")}</div>`;
 const fmtList = ws => ws.map(x => `<b>${esc(x)}</b>`).join(" → ");
-const ordinal = n => `${n}.`;
 
 function help(set, lvl) {
   const h = ["Nézd meg minden szó <b>első betűjét</b>: az ábécében előrébb álló betű jön előbb.",
@@ -51,35 +50,23 @@ function help(set, lvl) {
 }
 const sortedSteps = sorted => [`Sorold betűrendbe a szavakat: ${fmtList(sorted)}`];
 
-function base(rng, lvl, n) {
-  const P = ABC_POOLS[rng.pick(ABC_POOL_IDS)], set = pickSet(rng, P.words, n, lvl);
+function base(rng, lvl, n, poolId = rng.pick(ABC_POOL_IDS)) {
+  const P = ABC_POOLS[poolId], set = pickSet(rng, P.words, n, lvl);
   return { P, set, sorted: abcSort(set) };
 }
 
 const SUBS = [
-  // 1) Írd le a betűrend szerinti 1., 4. és 6. szót
-  { id: "nth", name: "Hányadik szó a betűrendben?", gen(rng, lvl) {
-    const { P, set, sorted } = base(rng, lvl, 6);
-    const pos = rng.sample([1, 2, 3, 4, 5, 6], 3).sort((a, b) => a - b);
-    const word = P.noun === "név" ? "nevet" : "szót";
+  // Írd le a betűrend szerinti 1., 4. és 6. nevet: csak személynevekkel
+  { id: "nth", name: "Hányadik név a betűrendben?", gen(rng, lvl) {
+    const { set, sorted } = base(rng, lvl, 6, "names");
+    const pos = rng.sample([1, 2, 3, 4, 5, 6], 3).sort((a, b) => a - b), [p1, p2, p3] = pos.map(p => `<b>${p}.</b>`);
     return {
-      q: `Olvasd el a ${P.plural === "nevek" ? "neveket" : "szavakat"}, majd írd le a <b>betűrend</b> szerinti ${pos.map(p => `<b>${ordinal(p)}</b>`).join(", ").replace(/, ([^,]*)$/, " és $1")} ${word}!${chips(set)}`,
+      q: `Olvasd el a neveket, majd írd le a <b>betűrend</b> szerinti ${p1}, ${p2} és ${p3} nevet!${chips(set)}`,
       ans: { kind: "fields", labels: pos.map(p => `${p}.`), value: pos.map(p => sorted[p - 1]), extraKeys: true },
       hint: "Nézd az első betűt! Ha egyforma, jön a második.", help: help(set, lvl), steps: sortedSteps(sorted),
     };
   } },
-  // 2) Melyik szó az első / második / utolsó
-  { id: "edge", name: "Melyik az első, melyik az utolsó?", gen(rng, lvl) {
-    const { set, sorted } = base(rng, lvl, 5);
-    const kinds = lvl === 1 ? [["az első", 0], ["az utolsó", 4]] : [["az első", 0], ["a második", 1], ["a negyedik", 3], ["az utolsó", 4]];
-    const [txt, idx] = rng.pick(kinds);
-    return {
-      q: `Melyik szó áll a betűrendben <b>${txt}</b>? Kattints rá!`,
-      ans: { kind: "choice", options: set, value: set.indexOf(sorted[idx]) },
-      hint: "Nézd az első betűt! Ha egyforma, jön a második.", help: help(set, lvl), steps: sortedSteps(sorted),
-    };
-  } },
-  // 3) Rakd sorba: öt szó húzása öt üres mezőbe
+  // Rakd sorba: öt szó húzása öt üres mezőbe
   // Az azonosító a régi feladaté („Melyik szó követi közvetlenül?”): a mentett haladás és az ismétlő kör erre hivatkozik.
   { id: "after", name: "Rakd betűrendbe a szavakat!", minLvl: 1, gen(rng, lvl) {
     const { P, set, sorted } = base(rng, lvl, 5);

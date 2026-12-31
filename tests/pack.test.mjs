@@ -17,18 +17,18 @@ for (const topic of PACK.topics) for (let lvl = 1; lvl <= 3; lvl++) for (let i =
 }
 
 // ugyanabból a magból ugyanaz a feladat
-const a = PACK.makeTask({ topic: "F8", sub: "nth", level: 2, seed: 99 }, rng, u), b = PACK.makeTask({ topic: "F8", sub: "nth", level: 2, seed: 99 }, rng, u);
+const a = PACK.makeTask({ topic: "F8", sub: "after", level: 2, seed: 99 }, rng, u), b = PACK.makeTask({ topic: "F8", sub: "after", level: 2, seed: 99 }, rng, u);
 assert.equal(a.q, b.q); assert.deepEqual(a.solution, b.solution);
 
 // részben jó válasz: a visszajelzés megmondja
-const nth = PACK.makeTask({ topic: "F8", sub: "nth", level: 1, seed: 5 }, rng, u);
-const half = nth.solution.map((v, i) => i === 0 ? "x" : v);
-const r = nth.check(half);
-assert.equal(r.ok, false); assert.match(r.feedback, /2 mező már jó/);
+const ord = PACK.makeTask({ topic: "F8", sub: "after", level: 1, seed: 5 }, rng, u);
+const half = ord.solution.map((v, i) => i === 0 ? "x" : v);
+const r = ord.check(half);
+assert.equal(r.ok, false); assert.match(r.feedback, /4 mező már jó/);
 
 // három jó válasz egymás után a szint csillagát adja; rossz válasz nullázza a sorozatot
 const L = typeLvl(u, "F8");
-for (let i = 0; i < 3; i++) recordProgress(u, { topic: "F8", sub: "edge", level: L }, 1);
+for (let i = 0; i < 3; i++) recordProgress(u, { topic: "F8", sub: "after", level: L }, 1);
 assert.equal(typeState(u, "F8").stars, 1);
 assert.equal(typeLvl(u, "F8"), 2);
 
@@ -42,12 +42,12 @@ PACK.record(u, bad, 1);
 assert.equal(PACK.review.count(u), 0);
 
 // egy azóta kivett altípus a régi mentésben: nem omlik össze, és nem kerül a körökbe
-{
-  const old = PACK.normUser({ types: {}, subs: { "F8:ranks": { n: 3, due: 1, last: [0, 0, 0] } }, review: [{ topic: "F8", sub: "ranks", level: 2, seed: 7 }] });
+for (const gone of ["ranks", "edge"]) {
+  const old = PACK.normUser({ types: {}, subs: { [`F8:${gone}`]: { n: 3, due: 1, last: [0, 0, 0] } }, review: [{ topic: "F8", sub: gone, level: 2, seed: 7 }] });
   assert.equal(PACK.review.count(old), 0);
   assert.deepEqual(PACK.review.plan(old, 5, rng), []);
-  assert.ok(planMission(old, rng, 10).every(x => x.sub !== "ranks"));
-  assert.notEqual(PACK.makeTask({ topic: "F8", sub: "ranks", level: 2, seed: 7 }, rng, old).sub, "ranks");
+  assert.ok(planMission(old, rng, 10).every(x => x.sub !== gone));
+  assert.notEqual(PACK.makeTask({ topic: "F8", sub: gone, level: 2, seed: 7 }, rng, old).sub, gone);
 }
 
 // napi küldetés: a megadott számú, érvényes feladat

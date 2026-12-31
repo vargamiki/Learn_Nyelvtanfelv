@@ -10,9 +10,14 @@ export function checkAnswer(ans, input, extra = {}) {
     case "choice": return { ok: input === ans.value };
     case "fields": {
       if (!Array.isArray(input) || input.length !== ans.value.length) return { ok: false };
-      const parts = ans.value.map((v, i) => {
-        const got = norm(input[i]);
-        return got !== "" && (got === norm(v) || (ans.alts?.[i] || []).some(a => norm(a) === got) || !!extra.valid?.(i, got));
+      const fits = (i, got) => got !== "" && (got === norm(ans.value[i]) || (ans.alts?.[i] || []).some(a => norm(a) === got) || !!extra.valid?.(i, got));
+      // anyOrder: a mezők sorrendje mindegy, de minden érték csak egyszer számít (az ismételt szó hibás)
+      const free = new Set(ans.value.keys());
+      const parts = input.map((x, i) => {
+        const got = norm(x);
+        if (!ans.anyOrder) return fits(i, got);
+        const k = [...free].find(j => fits(j, got));
+        return k !== undefined && free.delete(k);
       });
       return { ok: parts.every(Boolean), parts };
     }

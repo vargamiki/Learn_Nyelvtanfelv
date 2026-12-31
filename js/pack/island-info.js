@@ -26,6 +26,11 @@ export const ISLAND_INFO = {
     example: "vasúton – melyik az elválasztás az összes lehetséges helyen?",
     tip: "Tapsold végig a szót: minden magánhangzónál új szótag kezdődik. Nézd meg, mi van a magánhangzók között, és az összetett szónál keresd meg a szóhatárt!",
   },
+  F6: {
+    about: "A Betűfoltozó-szigeten hiányos szavakat foltozol meg: eldöntöd, hogy j vagy ly, rövid vagy hosszú betű hiányzik, és kitalálod a rokon vagy ellentétes szó hiányzó betűit.",
+    example: "go___ó – kis üveggömb, gurítani lehet. j vagy ly hiányzik?",
+    tip: "Először a jelentésből találd ki, melyik szóról van szó! Aztán mondd ki lassan, és gondold végig, hogyan láttad leírva.",
+  },
   F9: {
     about: "A Javító-szigeten helyesírási hibákat vadászol: megkeresed a hibásan leírt szót, és helyesen leírod, vagy kiválasztod a helyes írásmódot.",
     example: "fogyasztjuk, hullajtyuk, fagyasztjuk – melyik szó hibás?",
@@ -35,6 +40,16 @@ export const ISLAND_INFO = {
     about: "Az Alak-szigeten az igék alakjaival játszol: kiválasztod vagy beírod azt az alakot, amelyik illik a mondat elejéhez, az időhöz és a személyhöz.",
     example: "Bárcsak ___ (elmegy – mi) a tengerhez! Melyik alak illik ide?",
     tip: "Először nézd meg a mondat első szavát: óhajt, kérést vagy tényt mond? Aztán nézd meg, ki csinálja, és mikor történik!",
+  },
+  F11: {
+    about: "A Szókovács-szigeten szavakat kovácsolsz: összekevert betűkből és szótagokból raksz ki szót, két szót alkotsz ugyanazokból a betűkből, és folytatod a szóláncot.",
+    example: "a, k, ty, u – négylábú háziállat, ugatni szokott. Melyik szó rakható ki?",
+    tip: "Először a jelentésből vagy a kérdőszóból találd ki a szót, aztán ellenőrizd, hogy minden betű megvan-e. A kétjegyű betű egy darabnak számít.",
+  },
+  F12: {
+    about: "A Betűhalász-szigeten betűk hálójából halászol ki szavakat: megkeresed egy csoport elrejtett szavait, vagy egy szó rokon értelmű, illetve ellentétes párját.",
+    example: "Keress a rácsban két gyümölcsöt! A szavakat balról jobbra vagy fentről lefelé olvashatod.",
+    tip: "Ne össze-vissza keress! Menj végig a sorokon, aztán az oszlopokon. A ritkább betűknél, például a z-nél vagy a gy-nél érdemes megállni.",
   },
   F8: {
     about: "A Betűrend-öbölben szavakat rakosgatsz az ábécé sorrendjébe: megkeresed az elsőt, az utolsót, a következőt, vagy megszámozod az egész sort.",

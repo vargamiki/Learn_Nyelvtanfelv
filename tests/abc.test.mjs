@@ -1,7 +1,7 @@
 // A magyar betűrend, a szólista és az F8 generátorok tesztje
 import assert from "node:assert/strict";
-import { letters, abcCompare, abcSort, abcKey, lead } from "../js/pack/abc.js";
-import { ABC_POOLS } from "../js/pack/lexicon/abc-szavak.js";
+import { letters, abcCompare, abcSort, abcKey, lead, isTrap, splitSort } from "../js/pack/abc.js";
+import { ABC_POOLS, TIES } from "../js/pack/lexicon/abc-szavak.js";
 import { TYPES, makeTask, subsFor, typeById } from "../js/pack/types/index.js";
 import { makeRng } from "../js/pack/util.js";
 import { checkAnswer, correctText } from "../js/pack/check.js";
@@ -29,6 +29,23 @@ t("az ékezet csak holtversenynél dönt", () => {
   assert.ok(abcCompare("tűz", "túra") > 0);     // ú = u, ű = ü: a harmadik betű (r < z) dönt
   assert.equal(abcCompare("egér", "egér"), 0);
 });
+t("a helyesírási szabályzat (AkH. 12., 14. pont) példasorai", () => {
+  for (const row of ["cudar cukor cuppant csalit csata", "ír Irak iram Irán írandó iránt író iroda irónia", "Eger egér egyfelé egyféle elöl elől",
+    "kerek kerék keres kérés koros kóros", "szel szél szeles széles szüret szűret", "lom lomb lombik Lontay lovagol",
+    "kas Kasmír Kassák kastély kasza kaszinó kassza kaszt", "mennek mennének menü menza meny Menyhért mennybolt mennyi",
+    "nagy naggyá nagygyakorlat naggyal nagyít nagyobb nagyol nagyoll"]) {
+    const words = row.split(" ");
+    assert.deepEqual(abcSort(words.slice().reverse()), words);
+  }
+});
+t("csapda: a sorrend megfordulna, ha az á külön betű volna", () => {
+  assert.ok(isTrap("Ábel", "András") && isTrap("András", "Ábel"));
+  assert.ok(!isTrap("Anna", "Áron") && !isTrap("kar", "kár") && !isTrap("sas", "szamár"));
+  assert.deepEqual(splitSort(["Ábel", "András"]), ["András", "Ábel"]);
+});
+t("a TIES párjai csak ékezetben különböznek, és a rövid áll elöl", () => {
+  for (const [a, b] of TIES) { assert.equal(abcKey(a), abcKey(b)); assert.deepEqual(abcSort([b, a]), [a, b]); }
+});
 t("a szólistákban nincs két csak ékezetben különböző szó, és nincs ismétlés", () => {
   for (const [id, P] of Object.entries(ABC_POOLS)) {
     const keys = P.words.map(abcKey);
@@ -49,27 +66,39 @@ t("F8: minden altípus minden szinten 300 mintát ad, a megoldás a saját ellen
   }
   assert.equal(count, 2 * 3 * 300);
 });
-t("F8: két feladat van: hat személynévből három leírása, és öt szó sorba rakása", () => {
+t("F8: két feladat van: hat személynévből három a helyére húzva, és öt szó sorba rakása", () => {
   const T = typeById("F8"), names = new Set(ABC_POOLS.names.words);
   assert.deepEqual(T.subs.map(s => s.id), ["nth", "after"]);
   for (const lvl of [1, 2, 3]) for (let seed = 1; seed <= 200; seed++) {
     const o = makeTask(T, "after", lvl, makeRng(seed)).ans;
     assert.equal(o.kind, "order"); assert.equal(o.value.length, 5);
-    const { q, ans } = makeTask(T, "nth", lvl, makeRng(seed));
-    const shown = [...q.matchAll(/<span class="chip"[^>]*>([^<]+)</g)].map(m => m[1]), sorted = abcSort(shown);
+    const { ans } = makeTask(T, "nth", lvl, makeRng(seed)), shown = ans.options, sorted = abcSort(shown), wrong = splitSort(shown);
+    assert.equal(ans.kind, "order"); assert.equal(ans.value.length, 3);
     assert.equal(shown.length, 6); assert.ok(shown.every(x => names.has(x)), `nem személynév: ${shown}`);
+    assert.ok(ans.labels.some(l => sorted[parseInt(l, 10) - 1] !== wrong[parseInt(l, 10) - 1]), "a kérdezett helyeken nem számít az a–á szabály");
     assert.deepEqual(ans.value, ans.labels.map(l => sorted[parseInt(l, 10) - 1]));
   }
 });
-t("F8: a szint tényleg a megfelelő betűnél dönt", () => {
+t("F8: minden szinten kell az a–á szabály, és a szintek nehezednek", () => {
+  const T = typeById("F8"), first = w => lead(w, 1);
+  const traps = ws => ws.flatMap((a, i) => ws.slice(i + 1).filter(b => first(a) === first(b) && isTrap(a, b)).map(() => first(a)));
+  let ties = 0;
+  for (const sub of ["after", "nth"]) for (let seed = 1; seed <= 300; seed++) {
+    const [a, b, c] = [1, 2, 3].map(lvl => makeTask(T, sub, lvl, makeRng(seed)).ans.options);
+    assert.equal(traps(a).length, 1, `1. szint: ${a}`); assert.equal(new Set(a.map(first)).size, a.length - 1);
+    assert.equal(new Set(traps(b)).size, 2, `2. szint: ${b}`);
+    assert.ok(traps(c).length >= 1 && c.some(x => c.filter(y => lead(y, 2) === lead(x, 2)).length >= 3), `3. szint: ${c}`);
+    const tie = new Set(c.map(abcKey)).size < c.length;
+    if (tie) { ties++; assert.equal(sub, "after"); }
+  }
+  assert.ok(ties > 10, "a 3. szinten legyen csak ékezetben különböző pár is");
+});
+t("F8: a súgó az ökölszabállyal kezd, a magyarázat megmondja, melyik betű dönt", () => {
   const T = typeById("F8");
-  for (let seed = 1; seed <= 200; seed++) {
-    const a = makeTask(T, "after", 1, makeRng(seed)).ans.options;
-    assert.equal(new Set(a.map(w => lead(w, 1))).size, a.length, "1. szint: azonos kezdőbetű");
-    const b = makeTask(T, "after", 2, makeRng(seed)).ans.options;
-    assert.ok(new Set(b.map(w => lead(w, 1))).size < b.length, "2. szint: nincs azonos kezdőbetű");
-    const c = makeTask(T, "after", 3, makeRng(seed)).ans.options;
-    assert.ok(new Set(c.map(w => lead(w, 2))).size < c.length, "3. szint: az első két betű nem azonos");
+  for (const lvl of [1, 2, 3]) for (let seed = 1; seed <= 200; seed++) {
+    const t = makeTask(T, "after", lvl, makeRng(seed));
+    assert.match(t.help[0], /hosszúsága nem számít/);
+    assert.ok(t.steps.some(s => /betű dönt|rövidebb szó|csak a magánhangzó/.test(s)));
   }
 });
 t("ugyanabból a magból ugyanaz a feladat (ismétlő kör)", () => {

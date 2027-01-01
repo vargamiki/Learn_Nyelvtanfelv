@@ -14,7 +14,7 @@ ugyanaz a közös keret (`js/core`, `js/shell`, `css/style.css`: **ne szerkeszd 
 
 ## Szerkezet
 - `js/pack/types/` egy típus egy fájl (`{ id, name, island, subs:[{ id, name, minLvl, maxLvl, gen(rng, lvl) }] }`), a `types/index.js` tartja nyilván.
-- `js/pack/lexicon/` a szólisták (csak szavak). `js/pack/abc.js` a magyar betűrend (kétjegyű betűkkel).
+- `js/pack/lexicon/` a szólisták (csak szavak). `js/pack/abc.js` a magyar betűrend (AkH. 12. kiadás, 14. pont; `isTrap`: a–á csapdás szópár).
 - `js/pack/check.js` az ellenőrzés (DOM nélkül; az **ékezet számít**, a kisbetű/nagybetű és a szóköz nem). `answer-ui.js` a válaszfelületek, köztük a csomag-szintű **`fields`** (több szövegmező; `anyOrder: true` esetén a sorrend mindegy) és az **`order`** (szavak húzása számozott mezőkbe, `order-ui.js`, stílusa: `css/pack.css`).
 - `sw.js`: új fájl esetén a `SHELL` listába is be kell venni, és emelni a `VERSION`-t (a `tests/sw.test.mjs` ellenőrzi).
 - A felhő: a közös `learn` Firebase, saját ág: `families/{család}/apps/nyelvtanfelv` (`js/game/config.js`).

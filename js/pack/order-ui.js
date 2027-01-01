@@ -1,6 +1,7 @@
 // ===== Sorba rakó felület („order”): szavak húzása számozott üres mezőkbe =====
 // Húzás ujjal vagy egérrel (pointer események, iPaden is); koppintásra a szó a következő üres mezőbe ugrik,
 // a mezőben lévő szó koppintásra visszamegy. Foglalt mezőre húzva a két szó helyet cserél.
+// Több szó is lehet, mint mező (A.options > A.value); A.labels: a mezők felirata, ha nem 1., 2., 3. …
 import { el, btn } from "../core/dom.js";
 
 const DRAG_MIN = 6; // ennyi képpont elmozdulás alatt koppintásnak számít
@@ -10,9 +11,10 @@ export function orderUI(A, box, io) {
   let done = false, moved = false;
   const live = () => !done && io.answering();
   const wrap = el("div", "ord"), pool = el("div", "ord-pool"), list = el("div", "ord-slots");
+  const name = k => A.labels?.[k] ?? `${k + 1}.`;
   const boxes = A.value.map((_, k) => {
     const row = el("div", "ord-slot"), hole = el("div", "ord-box");
-    row.append(el("span", "ord-n", `${k + 1}.`), hole); list.append(row);
+    row.append(el("span", "ord-n", name(k)), hole); list.append(row);
     return hole;
   });
   // minden szónak állandó helye van a készletben, így kihúzáskor semmi nem ugrik el
@@ -32,7 +34,7 @@ export function orderUI(A, box, io) {
   });
   wrap.append(pool, list); box.append(wrap);
 
-  const label = (tile, k) => tile.b.setAttribute("aria-label", k < 0 ? tile.word : `${tile.word}, ${k + 1}. hely`);
+  const label = (tile, k) => tile.b.setAttribute("aria-label", k < 0 ? tile.word : `${tile.word}, ${name(k)} hely`);
   // a szót a k. mezőbe teszi (k = -1: vissza a készletbe)
   function put(tile, k) {
     const from = slots.indexOf(tile), other = k >= 0 ? slots[k] : null;
@@ -83,7 +85,7 @@ export function orderUI(A, box, io) {
   const lock = () => { done = true; tiles.forEach(t => { t.b.disabled = true; }); };
   const green = () => { tiles.forEach(t => { t.b.classList.remove("wrong"); t.b.classList.add("locked"); }); lock(); };
   return {
-    auto: false, empty: "Húzd mindegyik szót egy mezőbe!",
+    auto: false, empty: "Húzz egy szót mindegyik mezőbe!",
     read: () => (slots.includes(null) ? null : slots.map(t => t.word)),
     // csak a rossz helyen álló szavakat jelöli; minden szó mozgatható marad
     markWrong: () => slots.forEach((t, k) => { if (t) { t.b.classList.remove("wrong"); if (t.word !== A.value[k]) { void t.b.offsetWidth; t.b.classList.add("wrong"); } } }),

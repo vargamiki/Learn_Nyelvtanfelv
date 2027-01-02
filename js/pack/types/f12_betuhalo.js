@@ -34,7 +34,7 @@ const huntSub = { id: "elrejtett", name: "Keresd meg az elrejtett szavakat!", ge
     ans: { kind: "fields", labels: words.map((_, i) => `${i + 1}. ${r.name}`), value: words, anyOrder: true, extraKeys: true }, hint,
     help: [hint, `Gondolj a csoportba illő szavakra (${r.name}), és keresd meg a rácsban a kezdőbetűjüket.`,
       `A keresett szavak kezdőbetűi: ${words.map(w => q([...w][0].toUpperCase())).join(", ")}.`, "A kétjegyű betű két négyzetet foglal el.", LAST],
-    steps: solution(g),
+    steps: solution(g), vizDone: gridHtml(g.rows, g.placed),
   };
 } };
 
@@ -64,7 +64,7 @@ const pairSub = { id: "par", name: "Rokon vagy ellentétes szó a rácsban", gen
     ans: { kind: "fields", labels: ps.map(p => `${p.w} – ${p.rel === "syn" ? "rokon" : "ellentét"}`), value: words, extraKeys: true }, hint,
     help: [hint, "Olvasd végig a sorokat és az oszlopokat minden megengedett irányban.",
       ...ps.map(p => `${q(p.w)} párja ${len(p.mate)} négyzetet foglal el, és így kezdődik: ${q([...p.mate][0].toUpperCase())}.`), "A kétjegyű betű két négyzetet foglal el.", LAST],
-    steps: [ps.map(p => `${q(p.w)} – ${q(p.mate)} (${REL[p.rel]}).`).join("<br>"), ...solution(g)],
+    steps: [ps.map(p => `${q(p.w)} – ${q(p.mate)} (${REL[p.rel]}).`).join("<br>"), ...solution(g)], vizDone: gridHtml(g.rows, g.placed),
   };
 } };
 

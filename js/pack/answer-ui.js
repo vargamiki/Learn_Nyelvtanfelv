@@ -15,6 +15,16 @@ export function renderAnswer(A, box, io) {
   throw new Error(`Ismeretlen válaszfajta: ${A.kind}`);
 }
 
+// Ha a feladatnak van kész ábrája (vizDone), a jó válasznál és a megoldás mutatásakor az kerül a feladat ábrája helyére.
+export function withDoneViz(ui, box, vizDone) {
+  if (!vizDone) return ui;
+  for (const name of ["markRight", "showCorrect"]) {
+    const orig = ui[name];
+    ui[name] = () => { orig(); const viz = box.parentElement?.querySelector(".task-viz"); if (viz) viz.innerHTML = vizDone; };
+  }
+  return ui;
+}
+
 // „fields”: több szövegmező, mindegyik előtt a felirat. Enter: a következő mezőre, az utolsón ellenőriz.
 // Hibás válasznál csak a rossz mező pirosodik, a jó marad.
 function fieldsUI(A, box, io) {

@@ -63,9 +63,11 @@ export function whereText({ dir, cells: [[r, c]] }) {
   return { right: `${row}, balról jobbra`, left: `${row}, jobbról balra`, down: `${col}, fentről lefelé`, up: `${col}, lentről felfelé`, upRight: `a ${row} ${c + 1}. betűjétől átlósan, jobbra felfelé` }[dir];
 }
 
+// A megtalált szavak zöld háttere (a --okbg halványabb, a fehér cellák között alig látszana)
+export const FOUND_BG = "#86efac";
 // A rács táblázatként (a felolvasó a táblázatot kihagyja); marks: a kiemelendő szavak helyei
 export function gridHtml(rows, marks = []) {
   const on = new Set(marks.flatMap(m => m.cells.map(key)));
-  const td = (ch, r, c) => `<td style="border:1px solid #cbd5e1;padding:0;height:1.8em;text-align:center;font-weight:${on.has(key([r, c])) ? "900;background:#fde047" : "700;background:#fff"}">${esc(ch.toUpperCase())}</td>`;
+  const td = (ch, r, c) => `<td style="border:1px solid #cbd5e1;padding:0;height:1.8em;text-align:center;font-weight:${on.has(key([r, c])) ? `900;background:${FOUND_BG}` : "700;background:#fff"}">${esc(ch.toUpperCase())}</td>`;
   return `<table style="border-collapse:collapse;table-layout:fixed;width:100%;max-width:${rows.length * 2}em;margin:8px 0;line-height:1">${rows.map((row, r) => `<tr>${row.map((ch, c) => td(ch, r, c)).join("")}</tr>`).join("")}</table>`;
 }

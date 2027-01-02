@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { HUNT, BANNED } from "../js/pack/lexicon/betuhalo.js";
 import { WORDS, relOf, relatedTo } from "../js/pack/lexicon/rokon.js";
-import { findAll, makeGrid, whereText, gridHtml } from "../js/pack/letter-grid.js";
+import { findAll, makeGrid, whereText, gridHtml, FOUND_BG } from "../js/pack/letter-grid.js";
 import { typeById, makeTask } from "../js/pack/types/index.js";
 import { makeRng, plain } from "../js/pack/util.js";
 import { checkAnswer } from "../js/pack/check.js";
@@ -38,7 +38,7 @@ t("a hely szövege és a kiemelés a szó celláira mutat", () => {
     const g = makeGrid(makeRng(5), { size: 6, words: ["dió"], dirs: [dir] });
     assert.ok(whereText(g.placed[0]), dir);
     assert.equal(g.placed[0].cells.map(([r, c]) => g.rows[r][c]).join(""), "dió");
-    assert.equal(gridHtml(g.rows, g.placed).split("#fde047").length - 1, 3);
+    assert.equal(gridHtml(g.rows, g.placed).split(FOUND_BG).length - 1, 3);
   }
   assert.equal(whereText({ dir: "right", cells: [[3, 1]] }), "4. sor, balról jobbra");
   assert.equal(whereText({ dir: "up", cells: [[3, 1]] }), "2. oszlop, lentről felfelé");
@@ -71,7 +71,7 @@ t(`${SEEDS} minta: minden szó pontosan egyszer, megengedett irányban; a szöve
     if (A.value.length > 1) assert.equal(checkAnswer(A, A.value.slice().reverse()).ok, S.id === "elrejtett", id);
     const text = `${plain(task.q)} ${A.labels.join(" ")} ${task.help.map(plain).join(" ")}`;
     for (const w of A.value) { assert.ok(!has(text, w), `${id}: elárulja: ${w}`); assert.ok(task.steps.some(s => has(plain(s), w)), id); }
-    assert.ok(!task.viz.includes("#fde047"), "a feladat rácsa nem emel ki semmit");
+    assert.ok(!task.viz.includes(FOUND_BG), "a feladat rácsa nem emel ki semmit");
     assert.deepEqual(parse(task.steps.at(-1)), rows, "a megoldás ugyanazt a rácsot mutatja");
   });
 });
@@ -109,6 +109,22 @@ t("a felület: felcserélt sorrend jó, csak a hibás mező pirosodik; a felolva
   ui.markWrong();
   assert.deepEqual(ins.map(i => i.classList.contains("wrong")), [false, true, false]);
   assert.equal(plain(PACK.speechText(task.viz)), "");
+});
+
+t("a végén (jó válasznál és a megoldásnál) a feladat rácsában is zöld a szavak helye; hibásnál nem", () => {
+  for (const sub of ["elrejtett", "par"]) for (const end of ["markRight", "showCorrect"]) {
+    installFakeDom();
+    const task = PACK.makeTask({ topic: "F12", sub, level: 3, seed: 4 }, makeRng(1), PACK.newUser());
+    const root = document.createElement("div"), viz = { innerHTML: task.viz };
+    Object.defineProperty(root, "parentElement", { value: { querySelector: s => (s === ".task-viz" ? viz : null) } });
+    const ui = task.render(root, { answering: () => true, submit() {}, toast() {}, focus() {}, signal: new AbortController().signal });
+    ui.markWrong(); ui.lock();
+    assert.equal(viz.innerHTML, task.viz, "hibás válasznál a rács nem árulja el a megoldást");
+    ui[end]();
+    const rows = parse(task.viz), cells = new Set(findAll(rows, task.solution).flatMap(f => f.cells.map(String)));
+    assert.deepEqual(parse(viz.innerHTML), rows);
+    assert.equal(viz.innerHTML.split(FOUND_BG).length - 1, cells.size, `${sub} ${end}`);
+  }
 });
 
 console.log(`betuhalo.test: ${n} csoport rendben`);

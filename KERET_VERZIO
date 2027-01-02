@@ -1,9 +1,9 @@
 {
   "keret": "keretrendszer",
-  "verzio": "1.23.4",
-  "commit": "2120e34",
-  "datum": "2026-12-31",
-  "ujjlenyomat": "caae67e3361c88236898eba5ad27279b802a92d1fc09d9f7a3297aef656bb71c",
+  "verzio": "1.24.0",
+  "commit": "75f78c7",
+  "datum": "2027-01-02",
+  "ujjlenyomat": "6b9a9fb129e8abe92e41b9c59e63cf5c5605cbe03d58b16d3e6ff4c35dec7dc1",
   "fajlok": [
     "js/core/answer-spec.js",
     "js/core/answer-ui.js",
@@ -39,6 +39,7 @@
     "js/core/stephelp.js",
     "js/core/syncdiff.js",
     "js/core/tab-lease.js",
+    "js/core/table-ui.js",
     "js/core/tabs.js",
     "js/core/tile-ui.js",
     "js/core/voices.js",

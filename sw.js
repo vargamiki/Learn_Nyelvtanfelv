@@ -1,7 +1,7 @@
 // ===== Service worker: offline működés =====
 // Az app fájljait gyorsítótárba tesszük; frissítéskor a VERSION-t növeld, hogy az új változat betöltődjön.
 // A SHELL listának tartalmaznia kell minden js/ fájlt (a tests/sw.test.mjs ellenőrzi).
-const VERSION = "betusziget-v23";
+const VERSION = "betusziget-v24";
 const SHELL = [
   "./",
   "index.html",
@@ -23,7 +23,7 @@ const SHELL = [
   "js/core/dom.js",
   "js/core/events.js",
   "js/core/firebase-learn.js",
-  "js/core/gap-ui.js",
+  "js/core/gap-ui.js", "js/core/table-ui.js",
   "js/core/keys.js",
   "js/core/lang.js",
   "js/core/learning-feedback.js",

@@ -1,6 +1,6 @@
 // ===== Szóalkotás szavai (F11) =====
 // A szavak a hivatalos lapokról valók (2018/2, 2019/2, 2021/1–3, 2022/3, 2024/1–2, 2025/1–2, 2026/1–2). A rövid jelentések saját
-// megfogalmazások, ezeket a karbantartó hagyja jóvá. A szólánc hibás lehetőségei („bad”) hétköznapi szavak, nem a lapokról valók.
+// megfogalmazások, ezeket a karbantartó jóváhagyta (2027-01-02). A szólánc hibás lehetőségei („bad”) hétköznapi szavak, nem a lapokról valók.
 
 // 1) Betűkeverék: mindegyik szóban pontosan egy j hangot jelölő betű van (j vagy ly)
 const J = (word, def) => ({ word, def });

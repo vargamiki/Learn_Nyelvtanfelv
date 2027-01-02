@@ -1,6 +1,6 @@
 // ===== Hiányzó betűk szavai (F6) =====
 // A szavak a hivatalos lapokról valók (2017/1, 2018/2, 2022/1–3, 2023/1, 2025/1–2, 2026/2). A rövid jelentések saját megfogalmazások,
-// ezeket a karbantartó hagyja jóvá. A hiány helye néhány szónál (dió, rigó, víziló, szőlő, savanyú, keserű) saját választás,
+// ezeket a karbantartó jóváhagyta (2027-01-02). A hiány helye néhány szónál (dió, rigó, víziló, szőlő, savanyú, keserű) saját választás,
 // hogy a rövid betű is elég gyakran legyen a megoldás.
 // A „hosszú” (2022/3) kimaradt: a kérdés szövege („rövid vagy hosszú”) elárulná.
 // A szögletes zárójel a hiányzó betűt jelöli; a „bad” a másik (hibás) lehetőség.
@@ -39,7 +39,7 @@ export const VOWEL = [
   W("víz[i]ló", "í", "nagy testű afrikai állat, a nap nagy részét a folyóban tölti"),
   W("dar[u]", "ú", "hosszú lábú, nagy vándormadár"),
   W("gyal[u]", "ú", "az asztalos szerszáma, a deszkát simítja vele"),
-  W("mind[i]g", "í", "soha nem marad el, nincs kivétel"),
+  W("mind[i]g", "í", "állandóan, kivétel nélkül"),
 ];
 
 export const CONSONANT = [
@@ -51,7 +51,7 @@ export const CONSONANT = [
   W("ha[tty]ú", "ty", "hosszú nyakú, fehér vízimadár"),
   W("la[ss]ú", "s", "nem gyors"),
   W("fü[tty]ent", "ty", "éles, sípoló hangot ad a szájával"),
-  W("bo[ssz]ú", "sz", "a sérelem megtorlása"),
+  W("bo[ssz]ú", "sz", "visszavágás egy sérelemért"),
   W("együ[tt]", "t", "közösen, nem külön"),
   W("szeg[f]ű", "ff", "fodros szirmú virág, a fűszernövény neve is ez"),
   W("csú[sz]da", "ssz", "a játszótéren ezen siklasz le"),

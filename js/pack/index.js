@@ -5,7 +5,7 @@ import { checkAnswer, answerText, correctText } from "./check.js";
 import { plain } from "./util.js";
 import { helpSteps } from "./helpmask.js";
 import { ISLAND_INFO } from "./island-info.js";
-import { renderAnswer, withDoneViz } from "./answer-ui.js";
+import { renderAnswer } from "./answer-ui.js";
 import { typeState, typeLvl, subKey, subAcc, subColor, pickSub, planMission, recordProgress, starsTotal, PACK_BADGES, reviewNote, reviewCount, planReview } from "./progress.js";
 import { makeRng } from "../core/rng.js";
 import { el, escHtml } from "../core/dom.js";
@@ -54,11 +54,12 @@ export const PACK = {
       solution: A.value,
       meta: `${T.island.emoji} ${T.name} · ${S.name} · ${level}. szint`,
       q: t.q, viz: t.viz || "",
-      render: (box, io) => withDoneViz(renderAnswer(A, box, io), box, t.vizDone),
+      render: (box, io) => renderAnswer(A, box, io),
       check(v) {
         const r = checkAnswer(A, v);
         const parts = r.parts, bad = parts ? parts.filter(p => !p).length : 0;
-        const feedback = !r.ok && parts && parts.some(Boolean) ? `<p>${parts.filter(Boolean).length} mező már jó, ${bad} még nem. Nézd meg újra a pirosat!</p>` : "";
+        const unit = A.kind === "grid" ? "szó" : "mező";
+        const feedback = !r.ok && parts && parts.some(Boolean) ? `<p>${parts.filter(Boolean).length} ${unit} már jó, ${bad} még nem. Nézd meg újra a pirosat!</p>` : "";
         return { ok: r.ok, feedback };
       },
       hint: t.hint, steps: t.steps,

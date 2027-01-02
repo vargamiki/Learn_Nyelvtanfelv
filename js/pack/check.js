@@ -14,6 +14,17 @@ export function checkAnswer(ans, input, extra = {}) {
       const parts = input.map((x, i) => x === ans.value[i]);
       return { ok: parts.every(Boolean), parts };
     }
+    // grid: a rácsban kijelölt betűsorok; a sorrendjük és a húzás iránya mindegy, de egy szó csak egyszer számít
+    case "grid": {
+      if (!Array.isArray(input) || input.length !== ans.value.length) return { ok: false };
+      const free = new Set(ans.value.keys());
+      const parts = input.map(x => {
+        const got = norm(x), back = [...got].reverse().join("");
+        const k = [...free].find(j => [got, back].includes(norm(ans.value[j])));
+        return k !== undefined && free.delete(k);
+      });
+      return { ok: parts.every(Boolean), parts };
+    }
     case "fields": {
       if (!Array.isArray(input) || input.length !== ans.value.length) return { ok: false };
       const fits = (i, got) => got !== "" && (got === norm(ans.value[i]) || (ans.alts?.[i] || []).some(a => norm(a) === got) || !!extra.valid?.(i, got));
@@ -37,6 +48,7 @@ export function answerText(ans, input) {
   switch (ans.kind) {
     case "choice": return ans.options[input] ?? "–";
     case "order": return Array.isArray(input) ? input.join(" → ") : "–";
+    case "grid":
     case "fields": return Array.isArray(input) ? input.map(x => String(x).trim() || "–").join(", ") : "–";
   }
   return String(input);

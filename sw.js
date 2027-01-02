@@ -1,7 +1,7 @@
 // ===== Service worker: offline működés =====
 // Az app fájljait gyorsítótárba tesszük; frissítéskor a VERSION-t növeld, hogy az új változat betöltődjön.
 // A SHELL listának tartalmaznia kell minden js/ fájlt (a tests/sw.test.mjs ellenőrzi).
-const VERSION = "betusziget-v24";
+const VERSION = "betusziget-v25";
 const SHELL = [
   "./",
   "index.html",
@@ -59,6 +59,7 @@ const SHELL = [
   "js/pack/abc.js",
   "js/pack/answer-ui.js",
   "js/pack/check.js",
+  "js/pack/grid-ui.js",
   "js/pack/helpmask.js",
   "js/pack/hyphen.js",
   "js/pack/index.js",

@@ -57,7 +57,8 @@ const DIRS_OK = { elrejtett: [["right", "down"], ["right", "down"], ["right", "l
 const SIZE = { elrejtett: [6, 8, 10], par: [7, 8, 10] }, COUNT = { elrejtett: [2, 3, 4], par: [1, 1, 2] };
 t(`${SEEDS} minta: minden szó pontosan egyszer, megengedett irányban; a szöveg és a súgó nem árulja el`, () => {
   for (const S of T.subs) each(S.id, (task, lvl) => {
-    const A = task.ans, id = `${S.id} L${lvl}`, rows = parse(task.viz);
+    const A = task.ans, id = `${S.id} L${lvl}`, rows = A.rows;
+    assert.equal(A.kind, "grid", id);
     assert.equal(rows.length, SIZE[S.id][lvl - 1], id);
     assert.ok(rows.every(r => r.length === rows.length && r.every(ch => [...ch].length === 1)), id);
     assert.equal(A.value.length, COUNT[S.id][lvl - 1], id);
@@ -68,17 +69,17 @@ t(`${SEEDS} minta: minden szó pontosan egyszer, megengedett irányban; a szöve
     assert.deepEqual(findAll(rows, BANNED), [], id);
     assert.equal(checkAnswer(A, A.value).ok, true, id);
     assert.equal(checkAnswer(A, A.value.map(() => "x")).ok, false, id);
-    if (A.value.length > 1) assert.equal(checkAnswer(A, A.value.slice().reverse()).ok, S.id === "elrejtett", id);
+    assert.equal(checkAnswer(A, A.value.slice().reverse().map(w => [...w].reverse().join(""))).ok, true, `${id}: a sorrend és a húzás iránya mindegy`);
     const text = `${plain(task.q)} ${A.labels.join(" ")} ${task.help.map(plain).join(" ")}`;
     for (const w of A.value) { assert.ok(!has(text, w), `${id}: elárulja: ${w}`); assert.ok(task.steps.some(s => has(plain(s), w)), id); }
-    assert.ok(!task.viz.includes(FOUND_BG), "a feladat rácsa nem emel ki semmit");
+    assert.ok(!task.viz && !task.vizDone, "a rács a válaszfelületen van, nem kétszer");
     assert.deepEqual(parse(task.steps.at(-1)), rows, "a megoldás ugyanazt a rácsot mutatja");
   });
 });
 
 t("elrejtett szavak: a csoport más szava csak a keresett szavak belsejében fordulhat elő", () => {
   each("elrejtett", task => {
-    const A = task.ans, g = HUNT.find(x => A.labels[0].endsWith(x.name)), rows = parse(task.viz), hidden = findAll(rows, A.value);
+    const A = task.ans, g = HUNT.find(x => A.labels[0].endsWith(x.name)), rows = A.rows, hidden = findAll(rows, A.value);
     assert.ok(A.value.every(w => g.w.includes(w)));
     for (const f of findAll(rows, [...g.w, ...g.more])) assert.ok(hidden.some(h => f.cells.every(c => h.cells.some(d => d[0] === c[0] && d[1] === c[1]))), `véletlenül kijött: ${f.word}`);
   });
@@ -86,7 +87,7 @@ t("elrejtett szavak: a csoport más szava csak a keresett szavak belsejében for
 
 t("rokon/ellentétes pár: a kapcsolat jó, és a rácsban nincs másik jó válasz", () => {
   each("par", (task, lvl) => {
-    const rows = parse(task.viz);
+    const rows = task.ans.rows;
     task.ans.value.forEach((mate, k) => {
       const [w, r] = task.ans.labels[k].split(" – "), rel = r === "rokon" ? "syn" : "ant";
       if (lvl === 1) assert.equal(rel, "syn");
@@ -97,33 +98,70 @@ t("rokon/ellentétes pár: a kapcsolat jó, és a rácsban nincs másik jó vál
   });
 });
 
-t("a felület: felcserélt sorrend jó, csak a hibás mező pirosodik; a felolvasó kihagyja a rácsot", () => {
-  const { box } = installFakeDom();
-  const task = PACK.makeTask({ topic: "F12", sub: "elrejtett", level: 2, seed: 4 }, makeRng(1), PACK.newUser());
-  const root = box(), ui = task.render(root, { answering: () => true, submit() {}, toast() {}, focus() {}, signal: new AbortController().signal }), ins = root.querySelectorAll("input");
-  const [a, b, c] = task.solution;
-  ins.forEach((i, k) => { i.value = [c, a, b][k]; });
-  assert.equal(task.check(ui.read()).ok, true);
-  ins[1].value = c; // ismételt szó
-  assert.match(task.check(ui.read()).feedback, /2 mező már jó, 1 még nem/);
-  ui.markWrong();
-  assert.deepEqual(ins.map(i => i.classList.contains("wrong")), [false, true, false]);
-  assert.equal(plain(PACK.speechText(task.viz)), "");
+// A rácsfelület: 40 képpontos cellák; a húzás a cellaközepek között megy
+const CELL = 40;
+function mount(item) {
+  const { box } = installFakeDom(), toasts = [];
+  const task = PACK.makeTask({ topic: "F12", ...item }, makeRng(1), PACK.newUser());
+  const root = box(), ui = task.render(root, { answering: () => true, submit() {}, toast: m => toasts.push(m), focus() {} });
+  const grid = root.querySelector(".lg"), cells = root.querySelectorAll(".lg-cell"), size = Math.round(Math.sqrt(cells.length));
+  grid.getBoundingClientRect = () => ({ left: 0, top: 0, width: size * CELL, height: size * CELL, right: size * CELL, bottom: size * CELL });
+  const fire = (type, [r, c]) => { const e = new Event(type, { cancelable: true }); Object.assign(e, { clientX: (c + .5) * CELL, clientY: (r + .5) * CELL, pointerId: 1, button: 0 }); grid.dispatchEvent(e); };
+  const drag = (from, to) => { fire("pointerdown", from); fire("pointermove", to); fire("pointerup", to); };
+  const rows = Array.from({ length: size }, (_, r) => cells.slice(r * size, (r + 1) * size).map(x => x.textContent.toLowerCase()));
+  const marked = cls => cells.flatMap((x, i) => (x.classList.contains(cls) ? [`${Math.floor(i / size)},${i % size}`] : []));
+  const where = w => findAll(rows, [w])[0].cells;
+  const pick = (w, back) => { const c = where(w); drag(back ? c.at(-1) : c[0], back ? c[0] : c.at(-1)); };
+  return { task, root, ui, rows, toasts, drag, pick, where, marked };
+}
+
+t("a felület: nincs beírómező; húzással bármely irányból és sorrendben jó, a felolvasó nem olvas rácsot", () => {
+  for (const sub of ["elrejtett", "par"]) for (let seed = 1; seed <= 30; seed++) {
+    const m = mount({ sub, level: 3, seed });
+    assert.equal(m.root.querySelectorAll("input").length, 0);
+    assert.equal(m.ui.read(), null);
+    m.task.solution.slice().reverse().forEach((w, k) => m.pick(w, k % 2 === 0));
+    assert.equal(m.task.check(m.ui.read()).ok, true, `${sub} ${seed}`);
+  }
 });
 
-t("a végén (jó válasznál és a megoldásnál) a feladat rácsában is zöld a szavak helye; hibásnál nem", () => {
-  for (const sub of ["elrejtett", "par"]) for (const end of ["markRight", "showCorrect"]) {
-    installFakeDom();
-    const task = PACK.makeTask({ topic: "F12", sub, level: 3, seed: 4 }, makeRng(1), PACK.newUser());
-    const root = document.createElement("div"), viz = { innerHTML: task.viz };
-    Object.defineProperty(root, "parentElement", { value: { querySelector: s => (s === ".task-viz" ? viz : null) } });
-    const ui = task.render(root, { answering: () => true, submit() {}, toast() {}, focus() {}, signal: new AbortController().signal });
-    ui.markWrong(); ui.lock();
-    assert.equal(viz.innerHTML, task.viz, "hibás válasznál a rács nem árulja el a megoldást");
-    ui[end]();
-    const rows = parse(task.viz), cells = new Set(findAll(rows, task.solution).flatMap(f => f.cells.map(String)));
-    assert.deepEqual(parse(viz.innerHTML), rows);
-    assert.equal(viz.innerHTML.split(FOUND_BG).length - 1, cells.size, `${sub} ${end}`);
+t("a felület: koppintásra törlődik, a betelt válaszhoz nem vesz fel újat", () => {
+  const m = mount({ sub: "elrejtett", level: 2, seed: 4 }), [a, b, c] = m.task.solution;
+  m.pick(a);
+  assert.deepEqual(m.marked("on").sort(), m.where(a).map(String).sort());
+  const first = m.where(a)[0];
+  m.drag(first, first);
+  assert.deepEqual(m.marked("on"), []);
+  m.pick(a); m.pick(b); m.pick(c);
+  assert.equal(m.toasts.length, 0);
+  m.drag([0, 0], [0, 1]);
+  assert.equal(m.toasts.length, 1);
+  assert.equal(m.ui.read().length, 3);
+});
+
+t("a felület: ellenőrzés után a hibás kijelölés piros, a jó zöld", () => {
+  const m = mount({ sub: "elrejtett", level: 2, seed: 4 }), [a, b] = m.task.solution;
+  m.pick(a); m.pick(b);
+  const used = new Set([a, b, m.task.solution[2]].flatMap(w => m.where(w).map(String)));
+  const r = m.rows.findIndex((_, y) => !used.has(`${y},0`) && !used.has(`${y},1`));
+  m.drag([r, 0], [r, 1]);
+  assert.match(m.task.check(m.ui.read()).feedback, /2 szó már jó, 1 még nem/);
+  m.ui.markWrong();
+  assert.deepEqual(m.marked("wrong"), [`${r},0`, `${r},1`]);
+  assert.ok(m.marked("right").length >= m.where(a).length);
+  m.drag([r, 0], [r, 0]);
+  assert.deepEqual(m.marked("wrong"), []);
+});
+
+t("a végén: a megoldás a szavak helyét zölden mutatja, és utána nem lehet húzni", () => {
+  for (const sub of ["elrejtett", "par"]) {
+    const m = mount({ sub, level: 3, seed: 4 });
+    m.ui.showCorrect();
+    const want = [...new Set(m.task.solution.flatMap(w => m.where(w).map(String)))].sort();
+    assert.deepEqual(m.marked("right").sort(), want);
+    m.drag(m.where(m.task.solution[0])[0], m.where(m.task.solution[0])[0]);
+    assert.deepEqual(m.marked("right").sort(), want);
+    assert.equal(plain(PACK.speechText(m.task.viz)), "");
   }
 });
 

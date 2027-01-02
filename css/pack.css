@@ -16,3 +16,11 @@
 .ord .tile.wrong { border-color: var(--bad); background: var(--badbg); box-shadow: 0 4px 0 var(--bad); }
 .ord .tile:disabled { cursor: default; opacity: 1; }
 @media (max-width: 480px) { .ord { gap: 8px 10px; } .ord .tile { font-size: 16px; padding: 4px 2px; } }
+/* Betűrács (F12): húzással kijelölhető négyzetek; touch-action: a húzás ne görgesse az oldalt */
+.lg { display: grid; gap: 2px; margin: 12px 0 6px; padding: 2px; background: #cbd5e1; border-radius: 8px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.lg-cell { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; background: #fff; font-size: clamp(16px, 4.5vw, 24px); font-weight: 700; }
+.lg-cell.on { background: #c4b5fd; font-weight: 900; }
+.lg-cell.right { background: #86efac; font-weight: 900; }
+.lg-cell.wrong { background: var(--badbg); box-shadow: inset 0 0 0 3px var(--bad); font-weight: 900; }
+.lg-cell.sel { background: var(--pri2); }
+.lg-list { min-height: 1.4em; margin: 0; }

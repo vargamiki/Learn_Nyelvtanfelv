@@ -10,7 +10,7 @@ import { esc } from "../util.js";
 
 const q = s => `<b>${esc(s)}</b>`;
 const len = w => [...w].length;
-const LAST = "Ha kész vagy, ellenőrizd betűről betűre, hogy jól másoltad-e le a szavakat.";
+const HOW = "Húzd végig az ujjad a szó betűin! A kijelölést koppintással törölheted.";
 const COUNT = { 2: "két", 3: "három", 4: "négy" };
 const solution = g => [...g.placed.map(p => `${q(p.word)}: ${whereText(p)}.`), `Itt vannak a rácsban:${gridHtml(g.rows, g.placed)}`];
 
@@ -30,11 +30,11 @@ const huntSub = { id: "elrejtett", name: "Keresd meg az elrejtett szavakat!", ge
   const g = makeGrid(rng, { size: L.size, words, dirs, avoid: [...r.w, ...r.more, ...BANNED] });
   const hint = "Haladj sorban, soronként és oszloponként, és figyeld, hol kezdődik ismerős szó.";
   return {
-    q: `Keress a rácsban ${COUNT[n]} ${r.acc}! A szavakat ${L.how} olvashatod. A sorrend mindegy.`, viz: gridHtml(g.rows),
-    ans: { kind: "fields", labels: words.map((_, i) => `${i + 1}. ${r.name}`), value: words, anyOrder: true, extraKeys: true }, hint,
+    q: `Keress a rácsban ${COUNT[n]} ${r.acc}! A szavakat ${L.how} olvashatod. A sorrend mindegy.<br>${HOW}`,
+    ans: { kind: "grid", rows: g.rows, labels: words.map((_, i) => `${i + 1}. ${r.name}`), value: words }, hint,
     help: [hint, `Gondolj a csoportba illő szavakra (${r.name}), és keresd meg a rácsban a kezdőbetűjüket.`,
-      `A keresett szavak kezdőbetűi: ${words.map(w => q([...w][0].toUpperCase())).join(", ")}.`, "A kétjegyű betű két négyzetet foglal el.", LAST],
-    steps: solution(g), vizDone: gridHtml(g.rows, g.placed),
+      `A keresett szavak kezdőbetűi: ${words.map(w => q([...w][0].toUpperCase())).join(", ")}.`, "A kétjegyű betű két négyzetet foglal el."],
+    steps: solution(g),
   };
 } };
 
@@ -60,11 +60,11 @@ const pairSub = { id: "par", name: "Rokon vagy ellentétes szó a rácsban", gen
   const ask = ps.length === 1 ? `Keresd meg a rácsban ennek a szónak az egyik ${REL[ps[0].rel]} párját: ${q(ps[0].w)}!`
     : `Keresd meg a rácsban a szavak párját!<br>${ps.map(p => `${q(p.w)} – ${REL[p.rel]} szó`).join("<br>")}`;
   return {
-    q: `${ask}<br>A szavakat ${L.how} olvashatod.`, viz: gridHtml(g.rows),
-    ans: { kind: "fields", labels: ps.map(p => `${p.w} – ${p.rel === "syn" ? "rokon" : "ellentét"}`), value: words, extraKeys: true }, hint,
+    q: `${ask}<br>A szavakat ${L.how} olvashatod.<br>${HOW}`,
+    ans: { kind: "grid", rows: g.rows, labels: ps.map(p => `${p.w} – ${p.rel === "syn" ? "rokon" : "ellentét"}`), value: words }, hint,
     help: [hint, "Olvasd végig a sorokat és az oszlopokat minden megengedett irányban.",
-      ...ps.map(p => `${q(p.w)} párja ${len(p.mate)} négyzetet foglal el, és így kezdődik: ${q([...p.mate][0].toUpperCase())}.`), "A kétjegyű betű két négyzetet foglal el.", LAST],
-    steps: [ps.map(p => `${q(p.w)} – ${q(p.mate)} (${REL[p.rel]}).`).join("<br>"), ...solution(g)], vizDone: gridHtml(g.rows, g.placed),
+      ...ps.map(p => `${q(p.w)} párja ${len(p.mate)} négyzetet foglal el, és így kezdődik: ${q([...p.mate][0].toUpperCase())}.`), "A kétjegyű betű két négyzetet foglal el."],
+    steps: [ps.map(p => `${q(p.w)} – ${q(p.mate)} (${REL[p.rel]}).`).join("<br>"), ...solution(g)],
   };
 } };
 

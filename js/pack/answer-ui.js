@@ -7,22 +7,14 @@ import { el, btn } from "../core/dom.js";
 import { esc } from "./util.js";
 import { checkAnswer } from "./check.js";
 import { orderUI } from "./order-ui.js";
+import { gridUI } from "./grid-ui.js";
 
 export function renderAnswer(A, box, io) {
   if (A.kind === "choice") return choiceUI(box, io, { options: A.options, correct: A.value, getValue: (_, index) => index, shortcuts: false });
   if (A.kind === "fields") return fieldsUI(A, box, io);
   if (A.kind === "order") return orderUI(A, box, io);
+  if (A.kind === "grid") return gridUI(A, box, io);
   throw new Error(`Ismeretlen válaszfajta: ${A.kind}`);
-}
-
-// Ha a feladatnak van kész ábrája (vizDone), a jó válasznál és a megoldás mutatásakor az kerül a feladat ábrája helyére.
-export function withDoneViz(ui, box, vizDone) {
-  if (!vizDone) return ui;
-  for (const name of ["markRight", "showCorrect"]) {
-    const orig = ui[name];
-    ui[name] = () => { orig(); const viz = box.parentElement?.querySelector(".task-viz"); if (viz) viz.innerHTML = vizDone; };
-  }
-  return ui;
 }
 
 // „fields”: több szövegmező, mindegyik előtt a felirat. Enter: a következő mezőre, az utolsón ellenőriz.

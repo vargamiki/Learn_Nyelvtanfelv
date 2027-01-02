@@ -153,6 +153,19 @@ t("a felület: ellenőrzés után a hibás kijelölés piros, a jó zöld", () =
   assert.deepEqual(m.marked("wrong"), []);
 });
 
+t("rossz válasz után a magyarázat elejétől látszik a szavak helye, a hibás kijelölés piros marad", () => {
+  const m = mount({ sub: "par", level: 3, seed: 4 });
+  const used = new Set(m.task.solution.flatMap(w => m.where(w).map(String)));
+  const free = m.rows.map((_, y) => y).filter(y => !used.has(`${y},0`) && !used.has(`${y},1`));
+  m.drag([free[0], 0], [free[0], 1]); m.drag([free[1], 0], [free[1], 1]);
+  m.ui.markWrong();
+  const typed = m.root.querySelector(".lg-list").textContent;
+  m.ui.lock();
+  assert.deepEqual(m.marked("right").sort(), [...used].sort());
+  assert.deepEqual(m.marked("wrong").sort(), [0, 1].flatMap(k => [`${free[k]},0`, `${free[k]},1`]).sort());
+  assert.equal(m.root.querySelector(".lg-list").textContent, typed);
+});
+
 t("a végén: a megoldás a szavak helyét zölden mutatja, és utána nem lehet húzni", () => {
   for (const sub of ["elrejtett", "par"]) {
     const m = mount({ sub, level: 3, seed: 4 });

@@ -12,7 +12,7 @@ const TAP = 0.6; // ennyi cellányi elmozdulás alatt koppintásnak számít
 
 export function gridUI(A, box, io) {
   const n = A.rows.length, need = A.value.length;
-  let found = [], drag = null, done = false; // found: [{ cells: [[sor, oszlop], …], state: "on" | "right" | "wrong" }]
+  let found = [], shown = [], drag = null, done = false; // shown: a helyes helyek magyarázatkor; found: [{ cells: [[sor, oszlop], …], state: "on" | "right" | "wrong" }]
   const live = () => !done && io.answering();
   const grid = el("div", "lg"), list = el("p", "lg-list soft small");
   grid.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
@@ -31,6 +31,8 @@ export function gridUI(A, box, io) {
       cells[r][c].classList.remove("on", "right");
       cells[r][c].classList.add(state);
     }
+    // a helyes hely a hibás kijelölés keresztezésénél is zöld
+    for (const f of shown) for (const [r, c] of f.cells) { cells[r][c].classList.remove("on", "wrong"); cells[r][c].classList.add("right"); }
     for (const [r, c] of preview) cells[r][c].classList.add("sel");
     list.textContent = found.length ? `Kijelölve: ${found.map(f => word(f).toUpperCase()).join(", ")}` : "";
   }
@@ -85,13 +87,15 @@ export function gridUI(A, box, io) {
   grid.addEventListener("pointercancel", e => { if (drag && e.pointerId === drag.id) stop(); });
 
   const lock = () => { done = true; drag = null; paint(); };
+  const solved = () => findAll(A.rows, A.value).map(f => ({ cells: f.cells, state: "right" }));
   return {
     auto: false, empty: need === 1 ? "Jelöld ki a szót a rácsban!" : `Jelöld ki mind a ${need} szót a rácsban!`,
     read: () => (found.length < need ? null : found.map(word)),
     markWrong: () => { const { parts = [] } = checkAnswer(A, found.map(word)); found.forEach((f, k) => { f.state = parts[k] ? "right" : "wrong"; }); paint(); },
     markRight: () => { found.forEach(f => { f.state = "right"; }); lock(); },
-    lock,
-    showCorrect: () => { found = findAll(A.rows, A.value).map(f => ({ cells: f.cells, state: "right" })); lock(); },
+    // a keret a magyarázat elején hívja: a helyes helyek rögtön látszanak, nem csak az utolsó lépésnél
+    lock: () => { shown = solved(); lock(); },
+    showCorrect: () => { found = solved(); shown = []; lock(); },
     dispose: lock,
   };
 }
